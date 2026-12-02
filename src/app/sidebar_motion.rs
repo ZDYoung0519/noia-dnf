@@ -3,6 +3,45 @@ use std::time::{Duration, Instant};
 
 const DURATION: Duration = Duration::from_millis(220);
 
+pub(super) struct SidebarExpansion {
+    pub collapsed: bool,
+    from: f32,
+    started: Option<Instant>,
+}
+
+impl Default for SidebarExpansion {
+    fn default() -> Self {
+        Self {
+            collapsed: false,
+            from: 1.0,
+            started: None,
+        }
+    }
+}
+
+impl SidebarExpansion {
+    pub fn sample(&self, now: Instant, reduced: bool) -> (f32, bool) {
+        let target = if self.collapsed { 0.0 } else { 1.0 };
+        let t = if reduced {
+            1.0
+        } else {
+            self.started.map_or(1.0, |s| {
+                (now.duration_since(s).as_secs_f32() / DURATION.as_secs_f32()).min(1.0)
+            })
+        };
+        (
+            self.from + (target - self.from) * (1.0 - (1.0 - t).powi(3)),
+            t < 1.0,
+        )
+    }
+
+    pub fn toggle(&mut self, now: Instant, reduced: bool) {
+        self.from = self.sample(now, reduced).0;
+        self.collapsed = !self.collapsed;
+        self.started = (!reduced).then_some(now);
+    }
+}
+
 /// One shared indicator, positioned from actual row layout rather than item indexes.
 #[derive(Default)]
 pub(super) struct SidebarMotion {
@@ -51,6 +90,22 @@ impl SidebarMotion {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn expansion_reverses_without_jumping_and_honors_reduced_motion() {
+        let now = Instant::now();
+        let mut motion = SidebarExpansion::default();
+        assert_eq!(motion.sample(now, false), (1.0, false));
+        motion.toggle(now, false);
+        let halfway = now + DURATION / 2;
+        let value = motion.sample(halfway, false).0;
+        assert!(value > 0.0 && value < 1.0);
+        motion.toggle(halfway, false);
+        assert_eq!(motion.sample(halfway, false).0, value);
+        assert_eq!(motion.sample(halfway + DURATION, false), (1.0, false));
+        motion.toggle(halfway + DURATION, true);
+        assert_eq!(motion.sample(halfway + DURATION, true), (0.0, false));
+    }
+
     #[test]
     fn interrupted_motion_starts_at_current_position_and_settles() {
         let now = Instant::now();

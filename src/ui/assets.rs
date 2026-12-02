@@ -50,7 +50,21 @@ mod tests {
         assert_eq!(decoded.width(), decoded.height());
         assert!(decoded.width() >= 256);
         assert!(AppAssets.load("icons/check.svg").unwrap().is_some());
-        for icon in ["play", "pause", "folder", "folder-open", "circle-alert"] {
+        for icon in [
+            "play",
+            "pause",
+            "folder",
+            "folder-open",
+            "circle-alert",
+            "sun",
+            "moon",
+            "languages",
+            "user-round",
+            "chevrons-left",
+            "chevrons-right",
+            "chevron-left",
+            "chevron-right",
+        ] {
             assert!(
                 AppAssets
                     .load(&format!("icons/lucide/{icon}.svg"))

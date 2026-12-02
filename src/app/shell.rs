@@ -6,10 +6,11 @@ use gpui_kit::{
     component::{
         ActiveTheme as _, Icon, Sizable as _, StyledExt as _,
         button::{Button, ButtonVariants as _},
-        sidebar::*,
     },
     *,
 };
+
+mod sidebar;
 
 const NAV_TRANSITION: std::time::Duration = std::time::Duration::from_millis(180);
 
@@ -19,6 +20,8 @@ pub struct AppView {
     main_window: AnyWindowHandle,
     settings: Entity<crate::features::settings::SettingsView>,
     selected: Page,
+    title_controls: Entity<crate::ui::components::title_bar_controls::TitleBarControls>,
+    sidebar_expansion: super::sidebar_motion::SidebarExpansion,
     nav_transition: Option<(std::time::Instant, Page)>,
     sidebar_motion: std::rc::Rc<std::cell::RefCell<super::sidebar_motion::SidebarMotion>>,
     keyboard: Entity<crate::features::rapid_fire::view::Keyboard>,
@@ -75,6 +78,8 @@ impl AppView {
             main_window: window.window_handle(),
             settings,
             selected: Page::Home,
+            title_controls: cx.new(|_| Default::default()),
+            sidebar_expansion: Default::default(),
             nav_transition: None,
             sidebar_motion: Default::default(),
             keyboard: cx.new(|cx| crate::features::rapid_fire::view::Keyboard::new(window, cx)),
@@ -106,6 +111,15 @@ impl AppView {
 
     fn navigate(&mut self, target: NavigationTarget, cx: &mut Context<Self>) {
         match target {
+            NavigationTarget::SignIn => {
+                use gpui_kit::component::WindowExt as _;
+                let main_window = self.main_window;
+                cx.defer(move |cx| {
+                    let _ = main_window.update(cx, |_, window, cx| {
+                        window.push_notification(text("login.pending"), cx)
+                    });
+                });
+            }
             NavigationTarget::Page(page) => self.select_page(page, cx),
             NavigationTarget::Window(WindowId::Wardrobe) => self.open_wardrobe(cx),
         }
@@ -196,201 +210,20 @@ impl AppView {
         }
         cx.notify();
     }
-    fn menu_item(&self, target: NavigationTarget, cx: &Context<Self>) -> SidebarMenuItem {
-        let active = match target {
-            NavigationTarget::Page(page) => self.selected == page,
-            NavigationTarget::Window(_) => false,
-        };
-        let progress = if cx.reduce_motion() {
-            1.0
-        } else {
-            self.transition_progress()
-        };
-        let highlight = match target {
-            NavigationTarget::Page(page) if page == self.selected => progress,
-            NavigationTarget::Page(page)
-                if self
-                    .nav_transition
-                    .is_some_and(|(_, previous)| previous == page) =>
-            {
-                1.0 - progress
-            }
-            _ => 0.0,
-        };
-        let marker = self.sidebar_motion.clone();
-        SidebarMenuItem::new(target.title())
-            .icon(
-                Icon::default()
-                    .path(target.icon())
-                    .size(px(18.0))
-                    .text_color(
-                        cx.theme()
-                            .muted_foreground
-                            .blend(cx.theme().link.opacity(highlight)),
-                    ),
-            )
-            .active(active)
-            .w_full()
-            .min_h(px(36.))
-            .px_3()
-            .rounded_md()
-            .suffix(move |_, _| {
-                let marker = marker.clone();
-                canvas(
-                    |_, _, _| (),
-                    move |bounds, _, window, _| {
-                        // A one-pixel layout probe tracks the row's center (zero-area elements may be culled).
-                        if active && window.content_mask().bounds.contains(&bounds.center()) {
-                            marker.borrow_mut().target = Some(f32::from(bounds.center().y) - 12.0);
-                        }
-                    },
-                )
-                .w(px(1.))
-                .h(px(24.))
-            })
-            .on_click(cx.listener(move |this, _, _, cx| {
-                this.navigate(target, cx);
-            }))
-    }
-
-    fn sidebar(&self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        self.sidebar_motion.borrow_mut().target = None;
-        let marker = self.sidebar_motion.clone();
-        let view = cx.weak_entity();
-        let page = self.selected;
-        let home = SidebarMenu::new()
-            .w_full()
-            .gap_1()
-            .child(self.menu_item(Page::Home.into(), cx));
-        let footer_menu = SidebarMenu::new()
-            .w_full()
-            .gap_1()
-            .children([Page::Qq, Page::WeChat].map(|page| self.menu_item(page.into(), cx)));
-        let sidebar = Sidebar::new("main-sidebar")
-            .w(crate::ui::components::title_bar::SIDEBAR_WIDTH)
-            .collapsible(false)
-            .header(home.render("home-navigation", window, cx))
-            .child(
-                SidebarGroup::new(text("nav.in_game")).child(
-                    SidebarMenu::new()
-                        .w_full()
-                        .gap_1()
-                        .children(IN_GAME.map(|page| self.menu_item(page.into(), cx))),
-                ),
-            )
-            .child(
-                SidebarGroup::new(text("nav.records")).child(
-                    SidebarMenu::new()
-                        .w_full()
-                        .gap_1()
-                        .children(RECORDS.map(|page| self.menu_item(page.into(), cx))),
-                ),
-            )
-            .child(
-                SidebarGroup::new(text("nav.fashion")).child(
-                    SidebarMenu::new()
-                        .w_full()
-                        .gap_1()
-                        .children(FASHION.map(|page| self.menu_item(page, cx))),
-                ),
-            )
-            .footer(
-                div()
-                    .flex()
-                    .flex_col()
-                    .w_full()
-                    .gap_2()
-                    .pt_3()
-                    .border_t_1()
-                    .border_color(cx.theme().sidebar_border)
-                    .child(
-                        div()
-                            .px_2()
-                            .text_xs()
-                            .text_color(cx.theme().muted_foreground)
-                            .child(text("nav.contact")),
-                    )
-                    .child(footer_menu.render("footer-navigation", window, cx))
-                    .child(
-                        SidebarMenu::new()
-                            .w_full()
-                            .gap_1()
-                            .child(self.menu_item(Page::Settings.into(), cx))
-                            .render("settings-navigation", window, cx),
-                    )
-                    .child(
-                        div()
-                            .px_2()
-                            .pt_2()
-                            .text_xs()
-                            .text_color(cx.theme().muted_foreground)
-                            .flex()
-                            .items_center()
-                            .justify_between()
-                            .gap_2()
-                            .child(
-                                Button::new("about-version")
-                                    .ghost()
-                                    .xsmall()
-                                    .compact()
-                                    .label(concat!("v", env!("CARGO_PKG_VERSION")))
-                                    .tooltip(text("nav.about"))
-                                    .on_click(cx.listener(|this, _, _, cx| {
-                                        this.select_page(Page::About, cx);
-                                    })),
-                            )
-                            .map(|row| {
-                                #[cfg(windows)]
-                                let row = row.child(self.updater.clone());
-                                row
-                            }),
-                    ),
-            );
-        div()
-            .relative()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_h_0()
-            .w_full()
-            .child(sidebar)
-            .child(
-                canvas(
-                    |_, _, _| (),
-                    move |bounds, _, window, cx| {
-                        let position = marker.borrow_mut().position(
-                            page,
-                            cx.reduce_motion(),
-                            std::time::Instant::now(),
-                        );
-                        if let Some((y, moving)) = position {
-                            window.paint_quad(
-                                fill(
-                                    Bounds::new(
-                                        point(bounds.left() + px(12.), px(y)),
-                                        size(px(3.), px(24.)),
-                                    ),
-                                    cx.theme().link,
-                                )
-                                .corner_radii(px(2.)),
-                            );
-                            if moving {
-                                window.on_next_frame(move |_, cx| {
-                                    let _ = view.update(cx, |_, cx| cx.notify());
-                                });
-                            }
-                        }
-                    },
-                )
-                .absolute()
-                .size_full(),
-            )
-    }
 }
 
 impl Render for AppView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let page = self.selected;
+        let (expansion, moving) = self
+            .sidebar_expansion
+            .sample(std::time::Instant::now(), cx.reduce_motion());
+        if moving {
+            let view = cx.weak_entity();
+            window.on_next_frame(move |_, cx| {
+                let _ = view.update(cx, |_, cx| cx.notify());
+            });
+        }
         if self
             .nav_transition
             .is_some_and(|(started, _)| started.elapsed() >= NAV_TRANSITION)
@@ -414,18 +247,29 @@ impl Render for AppView {
                 div()
                     .flex()
                     .flex_col()
-                    .w(crate::ui::components::title_bar::SIDEBAR_WIDTH)
+                    .w(px(64.0
+                        + (f32::from(
+                            crate::ui::components::title_bar::SIDEBAR_WIDTH,
+                        ) - 64.0)
+                            * expansion))
+                    .overflow_hidden()
                     .h_full()
                     .flex_shrink_0()
                     .bg(cx.theme().tokens.sidebar)
-                    .child(crate::ui::components::title_bar::brand(cx))
+                    .child(
+                        div()
+                            .w(crate::ui::components::title_bar::SIDEBAR_WIDTH)
+                            .flex_shrink_0()
+                            .child(crate::ui::components::title_bar::brand(expansion, cx)),
+                    )
                     .child(
                         div()
                             .flex()
                             .flex_col()
                             .flex_1()
                             .min_h_0()
-                            .child(self.sidebar(window, cx)),
+                            .w(crate::ui::components::title_bar::SIDEBAR_WIDTH)
+                            .child(self.sidebar(expansion, window, cx)),
                     ),
             )
             .child(
@@ -435,7 +279,10 @@ impl Render for AppView {
                     .flex_1()
                     .min_w_0()
                     .h_full()
-                    .child(crate::ui::components::title_bar::title_bar(cx))
+                    .child(crate::ui::components::title_bar::title_bar(
+                        self.title_controls.clone(),
+                        cx,
+                    ))
                     .child(
                         div()
                             .flex()

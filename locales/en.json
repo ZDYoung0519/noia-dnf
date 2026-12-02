@@ -1,4 +1,9 @@
 {
+  "title.switch_language": "切换为简体中文",
+  "title.switch_light": "Switch to light theme",
+  "title.switch_dark": "Switch to dark theme",
+  "nav.collapse": "Collapse menu",
+  "nav.expand": "Expand menu",
   "startup.label": "Start with Windows",
   "startup.hint": "Start in the tray when you sign in, ready when you need it.",
   "startup.error": "Could not read or change the startup task.",

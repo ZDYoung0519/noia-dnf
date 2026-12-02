@@ -41,6 +41,7 @@ fn wardrobe_navigation_loads_and_draws() {
             ])
             .output()
             .unwrap();
+        println!("{}", String::from_utf8_lossy(&output.stdout));
         let log = std::fs::read_to_string(dir.path().join("crash.log")).unwrap_or_default();
         assert!(
             output.status.success(),
@@ -117,6 +118,60 @@ fn wardrobe_navigation_loads_and_draws() {
                             .unwrap();
                         arena.clear(cx);
                         assert!(view.read(cx).sidebar_motion.borrow().target.is_some());
+                    }
+                    // Repeatable forced-draw comparison, not a GPU FPS benchmark.
+                    view.update(cx, |this, cx| this.select_page(Page::RapidFire, cx));
+                    let mut samples = Vec::new();
+                    for frame in 0..32 {
+                        view.update(cx, |this, cx| {
+                            this.sidebar_expansion.toggle(
+                                std::time::Instant::now()
+                                    - Duration::from_millis((frame % 12) * 18),
+                                false,
+                            );
+                            cx.notify();
+                        });
+                        let started = std::time::Instant::now();
+                        main.update(cx, |_, window, cx| {
+                            window.refresh();
+                            window.draw(cx)
+                        })
+                        .unwrap()
+                        .clear(cx);
+                        if frame >= 8 {
+                            samples.push(started.elapsed().as_secs_f64() * 1000.);
+                        }
+                    }
+                    samples.sort_by(f64::total_cmp);
+                    println!(
+                        "SIDEBAR_DRAW_MS median={:.2} p95={:.2}",
+                        samples[samples.len() / 2],
+                        samples[samples.len() * 95 / 100]
+                    );
+                    // The footer and group spacers retain their geometry when collapsed.
+                    view.update(cx, |this, cx| this.select_page(Page::Settings, cx));
+                    let draw = |cx: &mut App| {
+                        main.update(cx, |_, window, cx| {
+                            window.refresh();
+                            window.draw(cx)
+                        })
+                        .unwrap()
+                        .clear(cx);
+                    };
+                    draw(cx);
+                    let expanded_y = view.read(cx).sidebar_motion.borrow().target.unwrap();
+                    for _ in 0..2 {
+                        view.update(cx, |this, cx| {
+                            this.sidebar_expansion
+                                .toggle(std::time::Instant::now() - Duration::from_secs(1), false);
+                            cx.notify();
+                        });
+                        draw(cx);
+                        let y = view.read(cx).sidebar_motion.borrow().target.unwrap();
+                        assert!(
+                            (y - expanded_y).abs() < 1.0,
+                            "sidebar row moved vertically: {expanded_y} -> {y}"
+                        );
                     }
                 });
                 let started = std::time::Instant::now();

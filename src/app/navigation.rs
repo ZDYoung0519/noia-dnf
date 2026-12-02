@@ -73,6 +73,7 @@ pub enum WindowId {
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum NavigationTarget {
+    SignIn,
     Page(Page),
     Window(WindowId),
 }
@@ -84,12 +85,14 @@ impl From<Page> for NavigationTarget {
 impl NavigationTarget {
     pub fn title(self) -> SharedString {
         match self {
+            Self::SignIn => text("login.button"),
             Self::Page(page) => page.title(),
             Self::Window(WindowId::Wardrobe) => text("nav.wardrobe"),
         }
     }
     pub fn icon(self) -> &'static str {
         match self {
+            Self::SignIn => "icons/lucide/user-round.svg",
             Self::Page(page) => page.icon(),
             Self::Window(WindowId::Wardrobe) => "icons/lucide/shirt.svg",
         }

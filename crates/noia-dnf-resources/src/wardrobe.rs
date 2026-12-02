@@ -119,6 +119,15 @@ pub struct Item {
     pub slot: Option<AvatarSlot>,
     pub weapon: bool,
 }
+impl Item {
+    /// Client weapon category directory, independent of localized item names.
+    pub fn weapon_type(&self) -> Option<&str> {
+        self.weapon.then_some(())?;
+        let (_, rest) = self.path.split_once("/weapon/")?;
+        let (category, _) = rest.split_once('/')?;
+        (!category.is_empty()).then_some(category)
+    }
+}
 /// An original client icon, including the equipment record that supplies its address.
 /// `source_item` can differ for a basic outfit whose own icon field is empty.
 #[derive(Debug, Clone, Serialize)]
@@ -1137,6 +1146,32 @@ impl Wardrobe {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn weapon_category_uses_client_directory_not_item_name() {
+        let mut item = Item {
+            id: ItemId(1001110000),
+            path: "script/equipment/character/swordman/weapon/katana/1001110000.equ".into(),
+            name: Some("名称不含武器类型".into()),
+            icon: None,
+            supported_characters: vec![CharacterId::Swordman],
+            slot: None,
+            weapon: true,
+        };
+        assert_eq!(item.weapon_type(), Some("katana"));
+        item.path = "script/equipment/character/gunner/weapon/revolver/100.equ".into();
+        assert_eq!(item.weapon_type(), Some("revolver"));
+        item.weapon = false;
+        assert_eq!(item.weapon_type(), None);
+        item.weapon = true;
+        for invalid in [
+            "weapon/katana",
+            "script/weapon//item.equ",
+            "script/avatar/coat/item.equ",
+        ] {
+            item.path = invalid.into();
+            assert_eq!(item.weapon_type(), None);
+        }
+    }
     #[test]
     fn nonvisual_payloads_preserve_visual_frame_offsets() {
         for (sound, additional) in [(false, false), (true, false), (false, true), (true, true)] {

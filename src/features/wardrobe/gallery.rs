@@ -1,19 +1,19 @@
 use super::*;
 
-const COLUMNS: usize = 4;
-const ROWS: usize = 2;
-const PAGE_SIZE: usize = COLUMNS * ROWS;
+pub(super) const COLUMNS: usize = 4;
+pub(super) const ROWS: usize = 3;
+pub(super) const PAGE_SIZE: usize = COLUMNS * ROWS;
 const MEMORY_LIMIT: usize = 32;
 
 pub(super) struct Gallery {
-    search: Entity<InputState>,
-    category: String,
+    pub(super) search: Entity<InputState>,
+    pub(super) category: String,
     pub page: usize,
-    total: usize,
+    pub(super) total: usize,
     generation: u64,
-    entries: Vec<(Preset, Option<usize>)>,
-    images: HashMap<usize, Arc<RenderImage>>,
-    errors: HashMap<usize, String>,
+    pub(super) entries: Vec<(Preset, Option<usize>)>,
+    pub(super) images: HashMap<usize, Arc<RenderImage>>,
+    pub(super) errors: HashMap<usize, String>,
     cache: Option<thumbnail_cache::ThumbnailCache>,
     memory: std::collections::VecDeque<(String, Arc<RenderImage>)>,
 }
@@ -88,6 +88,8 @@ impl WardrobeView {
 
     #[cfg(test)]
     pub(crate) fn test_apply_preset(&mut self, cx: &mut Context<Self>) {
+        assert!(!self.playing, "wardrobe must start paused");
+        assert_eq!(self.frame, 0, "paused preview stays on its first frame");
         let icons = self
             .icons
             .iter()
@@ -238,235 +240,5 @@ impl WardrobeView {
         })
         .detach();
         cx.notify();
-    }
-
-    #[inline(never)]
-    pub(super) fn render_workbench(&self, cx: &mut Context<Self>) -> AnyElement {
-        div()
-            .flex()
-            .flex_col()
-            .w(px(480.))
-            .flex_shrink_0()
-            .min_h_0()
-            .gap_3()
-            .child(
-                div()
-                    .flex()
-                    .h(px(preview_pixels::STAGE_HEIGHT as f32))
-                    .flex_shrink_0()
-                    .gap_3()
-                    .child(self.render_stage(cx))
-                    .child(self.render_slots(cx)),
-            )
-            .child(div().border_b_1().border_color(cx.theme().border))
-            .child(self.render_catalog(cx))
-            .into_any_element()
-    }
-
-    #[inline(never)]
-    fn render_preset_card(
-        &self,
-        index: usize,
-        preset: &Preset,
-        local: Option<usize>,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
-        let content = if let Some(image) = self.gallery.images.get(&index) {
-            img(image.clone())
-                .w(px(136.))
-                .h(px(176.))
-                .into_any_element()
-        } else {
-            div()
-                .w(px(136.))
-                .h(px(176.))
-                .flex()
-                .items_center()
-                .justify_center()
-                .text_xs()
-                .child(if self.gallery.errors.contains_key(&index) {
-                    label("预览不可用", "Preview unavailable")
-                } else {
-                    label("加载预览…", "Loading preview…")
-                })
-                .into_any_element()
-        };
-        let outfit = preset.outfit.clone();
-        let tip = self
-            .gallery
-            .errors
-            .get(&index)
-            .cloned()
-            .unwrap_or_else(|| preset.source.clone());
-        let card = Button::new(format!("outfit-card-{index}"))
-            .w(px(144.))
-            .h(px(212.))
-            .p_1()
-            .disabled(self.loading)
-            .tooltip(format!("{}\n{}", preset.name, tip))
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .gap_1()
-                    .overflow_hidden()
-                    .child(content)
-                    .child(
-                        div()
-                            .text_xs()
-                            .max_w(px(132.))
-                            .truncate()
-                            .child(preset.name.clone()),
-                    ),
-            )
-            .on_click(cx.listener(move |this, _, _, cx| {
-                let weapon = this.outfit.weapon;
-                this.outfit = outfit.clone();
-                if local.is_none() {
-                    this.outfit.weapon = weapon;
-                }
-                this.rebuild(cx);
-                this.load_catalog(cx);
-            }));
-        let mut wrapper = div().flex().flex_col().gap_1().child(card);
-        if let Some(local) = local {
-            wrapper = wrapper.child(
-                Button::new(format!("remove-outfit-{index}"))
-                    .xsmall()
-                    .label(label("删除", "Delete"))
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        let mut next = this.presets.clone();
-                        next.remove(local);
-                        match (settings::WardrobeSettings {
-                            presets: next.clone(),
-                        })
-                        .save()
-                        {
-                            Ok(()) => {
-                                this.presets = next;
-                                this.load_gallery(cx);
-                            }
-                            Err(e) => {
-                                this.status = e.to_string();
-                                cx.notify();
-                            }
-                        }
-                    })),
-            );
-        }
-        wrapper.into_any_element()
-    }
-
-    #[inline(never)]
-    pub(super) fn render_gallery(&self, cx: &mut Context<Self>) -> AnyElement {
-        let filters = div().flex().flex_wrap().gap_1().children(
-            [
-                ("", "全部", "All"),
-                ("default", "默认", "Default"),
-                ("shop", "商城搭配", "Shop"),
-                ("rare", "稀有", "Rare"),
-                ("festival", "节日 / 主题", "Themes"),
-                ("local", "我的套装", "My outfits"),
-            ]
-            .into_iter()
-            .map(|(key, zh, en)| {
-                Button::new(format!("outfit-filter-{key}"))
-                    .xsmall()
-                    .label(label(zh, en))
-                    .toggled(self.gallery.category == key)
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        this.gallery.category = key.into();
-                        this.gallery.page = 0;
-                        this.load_gallery(cx);
-                    }))
-            }),
-        );
-        let cards = div().flex().flex_col().gap_2().children(
-            (0..ROWS)
-                .map(|row| {
-                    div().flex().gap_2().children(
-                        (0..COLUMNS)
-                            .map(|column| {
-                                let index = row * COLUMNS + column;
-                                if let Some((preset, local)) = self.gallery.entries.get(index) {
-                                    self.render_preset_card(index, preset, *local, cx)
-                                } else {
-                                    div().w(px(144.)).h(px(212.)).into_any_element()
-                                }
-                            })
-                            .collect::<Vec<_>>(),
-                    )
-                })
-                .collect::<Vec<_>>(),
-        );
-        let toolbar = div()
-            .flex()
-            .gap_2()
-            .items_center()
-            .child(div().flex_1().child(Input::new(&self.gallery.search)))
-            .child(
-                Button::new("search-outfits")
-                    .small()
-                    .label(label("搜索", "Search"))
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.gallery.page = 0;
-                        this.load_gallery(cx);
-                    })),
-            );
-        let pagination = div()
-            .flex()
-            .items_center()
-            .gap_2()
-            .child(
-                Button::new("outfits-prev")
-                    .small()
-                    .label("◀")
-                    .disabled(self.gallery.page == 0)
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.gallery.page = this.gallery.page.saturating_sub(1);
-                        this.load_gallery(cx);
-                    })),
-            )
-            .child(div().text_xs().child(format!(
-                "{} / {} · {}",
-                self.gallery.page + 1,
-                self.gallery.total.div_ceil(PAGE_SIZE).max(1),
-                self.gallery.total
-            )))
-            .child(
-                Button::new("outfits-next")
-                    .small()
-                    .label("▶")
-                    .disabled((self.gallery.page + 1) * PAGE_SIZE >= self.gallery.total)
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.gallery.page += 1;
-                        this.load_gallery(cx);
-                    })),
-            );
-        div()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_w(px(600.))
-            .min_h_0()
-            .gap_3()
-            .child(
-                div()
-                    .font_weight(FontWeight::SEMIBOLD)
-                    .child(label("套装预览 · 休息首帧", "Outfits · first rest frame")),
-            )
-            .child(toolbar)
-            .child(filters)
-            .child(
-                div()
-                    .id("outfit-gallery")
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .child(cards),
-            )
-            .child(pagination)
-            .into_any_element()
     }
 }

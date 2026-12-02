@@ -1,4 +1,5 @@
 use super::super::*;
+use super::style::{Pager, choice_button};
 
 impl WardrobeView {
     #[inline(never)]
@@ -37,37 +38,68 @@ impl WardrobeView {
                 .text_color(cx.theme().muted_foreground)
                 .into_any_element(),
         };
-        Button::new(format!("item-{}", item.id.0))
+        choice_button(Button::new(format!("item-{}", item.id.0)), selected, cx)
             .accessibility_label(format!("{title} · {}", item.id.0))
-            .w(px(36.))
-            .h(px(36.))
+            .w(px(32.))
+            .h(px(32.))
             .p_0()
             .flex_shrink_0()
-            .toggled(selected)
             .disabled(busy)
             .tooltip(tip)
             .child(content)
             .on_click(cx.listener(move |this, _, _, cx| this.wear(item.clone(), cx)))
             .into_any_element()
     }
+
     #[inline(never)]
     pub(in crate::features::wardrobe) fn render_catalog(
         &self,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        use gpui_kit::component::{button::ButtonVariants as _, select::Select};
         let busy = self.loading && self.character_transition();
+        let title = self
+            .slot
+            .map(slot_name)
+            .unwrap_or_else(|| label("武器", "Weapon"));
+        let heading = div()
+            .flex()
+            .items_center()
+            .justify_between()
+            .h(px(32.))
+            .child(
+                div()
+                    .text_sm()
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(title),
+            )
+            .child(if self.slot.is_none() {
+                div()
+                    .w(px(162.))
+                    .child(
+                        Select::new(&self.selectors.weapon)
+                            .small()
+                            .accessibility_label(label("武器类型", "Weapon type"))
+                            .disabled(busy),
+                    )
+                    .into_any_element()
+            } else {
+                div()
+                    .text_xs()
+                    .text_color(cx.theme().muted_foreground)
+                    .child(label("点击图标试穿", "Select an item to try on"))
+                    .into_any_element()
+            });
         let toolbar = div()
             .flex()
             .gap_2()
             .items_center()
             .child(
-                div().text_sm().flex_shrink_0().child(
-                    self.slot
-                        .map(slot_name)
-                        .unwrap_or_else(|| label("武器", "Weapon")),
-                ),
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Input::new(&self.search).small()),
             )
-            .child(div().flex_1().child(Input::new(&self.search)))
             .child(
                 Button::new("search-items")
                     .small()
@@ -79,6 +111,7 @@ impl WardrobeView {
             )
             .child(
                 Button::new("clear-slot")
+                    .ghost()
                     .small()
                     .label(label("卸下", "Unequip"))
                     .disabled(busy || self.slot == Some(AvatarSlot::Skin))
@@ -92,23 +125,22 @@ impl WardrobeView {
                         this.load_catalog(cx);
                     })),
             );
-        let mut catalog = div()
+        let mut grid = div()
             .flex()
             .flex_col()
-            .gap_2()
-            .w_full()
-            .flex_1()
-            .min_h_0()
-            .child(toolbar);
-        let mut grid = div().flex().flex_col().items_center().gap_1();
+            .items_center()
+            .gap_1()
+            .h_full()
+            .min_h(px((CATALOG_ROWS * 32 + (CATALOG_ROWS - 1) * 4) as f32))
+            .justify_between();
         for row in 0..CATALOG_ROWS {
-            let mut cells = div().flex().gap_1();
+            let mut cells = div().flex().gap_2().flex_shrink_0();
             for column in 0..CATALOG_COLUMNS {
                 let index = row * CATALOG_COLUMNS + column;
                 cells = if let Some(item) = self.items.get(index) {
                     cells.child(self.render_catalog_item(item.clone(), cx))
                 } else {
-                    cells.child(div().size(px(36.)).flex_shrink_0())
+                    cells.child(div().size(px(32.)).flex_shrink_0())
                 };
             }
             grid = grid.child(cells);
@@ -118,37 +150,41 @@ impl WardrobeView {
             .flex_1()
             .min_h_0()
             .overflow_y_scroll()
-            .child(grid);
-        catalog = catalog.child(list).child(
-            div()
-                .flex()
-                .gap_2()
-                .child(
-                    Button::new("items-prev")
-                        .small()
-                        .label("◀")
-                        .disabled(self.page == 0)
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.page = this.page.saturating_sub(1);
-                            this.load_catalog(cx);
-                        })),
-                )
-                .child(div().text_xs().child(format!(
-                    "{} / {}",
-                    self.page + 1,
-                    self.total.div_ceil(CATALOG_PAGE_SIZE).max(1)
-                )))
-                .child(
-                    Button::new("items-next")
-                        .small()
-                        .label("▶")
-                        .disabled((self.page + 1) * CATALOG_PAGE_SIZE >= self.total)
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.page += 1;
-                            this.load_catalog(cx);
-                        })),
-                ),
-        );
-        catalog.into_any_element()
+            .child(if self.total == 0 {
+                div()
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .justify_center()
+                    .h(px(276.))
+                    .text_sm()
+                    .text_color(cx.theme().muted_foreground)
+                    .child(label("没有匹配的装扮", "No matching items"))
+                    .child(div().mt_2().text_xs().child(label(
+                        "尝试其他关键词或武器类型",
+                        "Try another search or weapon type",
+                    )))
+                    .into_any_element()
+            } else {
+                grid.into_any_element()
+            });
+        div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .w_full()
+            .flex_1()
+            .min_h_0()
+            .child(heading)
+            .child(toolbar)
+            .child(list)
+            .child(self.render_pagination(
+                Pager::Items,
+                self.page,
+                self.total,
+                CATALOG_PAGE_SIZE,
+                cx,
+            ))
+            .into_any_element()
     }
 }

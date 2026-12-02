@@ -1,4 +1,9 @@
 {
+  "title.switch_language": "切换为 English",
+  "title.switch_light": "切换为明亮主题",
+  "title.switch_dark": "切换为黑暗主题",
+  "nav.collapse": "折叠菜单",
+  "nav.expand": "展开菜单",
   "startup.label": "开机启动",
   "startup.hint": "登录 Windows 后在托盘运行，随时准备使用。",
   "startup.error": "无法读取或更改启动任务。",

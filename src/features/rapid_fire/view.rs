@@ -1,10 +1,11 @@
 use super::settings::{MAX_INTERVAL_MS, MIN_INTERVAL_MS, Settings};
 use crate::features::rapid_fire::engine::{Worker, WorkerStatus};
 use crate::ui::language::text;
+use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     component::{
         ActiveTheme as _, Disableable as _, Sizable as _, StyledExt as _, WindowExt as _,
-        button::{Button, ButtonVariants as _},
+        button::Button,
         input::{InputEvent, InputState, NumberInput},
         scroll::ScrollableElement as _,
         slider::{Slider, SliderEvent, SliderState},
@@ -196,6 +197,14 @@ impl Keyboard {
         shell
     }
 
+    fn toggle_key(&mut self, scan: u16, window: &mut Window, cx: &mut Context<Self>) {
+        self.change(window, cx, |config| {
+            if !config.keys.remove(&scan) {
+                config.keys.insert(scan);
+            }
+        });
+    }
+
     fn restart(&mut self) {
         self.worker.take();
         self.status.higher_integrity.store(false, Ordering::Relaxed);
@@ -253,33 +262,71 @@ impl Render for Keyboard {
             let mut left = start;
             for (column, &Key(label, scan, width, height)) in keys.iter().enumerate() {
                 let active = self.config.keys.contains(&scan);
-                let button = Button::new(("key", row * 32 + column))
-                    .xsmall()
-                    .compact()
-                    .disabled(scan == 0)
-                    .label(label)
-                    .toggled(active);
-                let button = if active {
-                    button.info()
+                // Keycaps only need a flat face and toggle interaction. Avoid building
+                // the general Button's label/icon/loading layout for every key each frame.
+                let face = if active {
+                    cx.theme().info
                 } else {
-                    button.outline()
+                    cx.theme().background
                 };
-                board = board.child(
-                    div().absolute().left(unit * left).top(unit * top).child(
-                        button
-                            .w(unit * width - px(4.))
-                            .h(unit * height - px(4.))
-                            .rounded_md()
-                            .border_b_2()
+                let keycap = div()
+                    .id(("key", row * 32 + column))
+                    .absolute()
+                    .left(unit * left)
+                    .top(unit * top)
+                    .w(unit * width - px(4.))
+                    .h(unit * height - px(4.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded_md()
+                    .border_1()
+                    .border_b_2()
+                    .border_color(if active {
+                        cx.theme().info
+                    } else {
+                        cx.theme().border
+                    })
+                    .bg(if scan == 0 { cx.theme().muted } else { face })
+                    .text_xs()
+                    .text_color(if scan == 0 {
+                        cx.theme().muted_foreground
+                    } else if active {
+                        cx.theme().info_foreground
+                    } else {
+                        cx.theme().foreground
+                    })
+                    .aria_label(label)
+                    .child(label)
+                    .when(scan != 0, |keycap| {
+                        keycap
+                            .role(Role::Button)
+                            .aria_toggled(if active {
+                                accesskit::Toggled::True
+                            } else {
+                                accesskit::Toggled::False
+                            })
+                            .focusable()
+                            .tab_stop(true)
+                            .cursor_pointer()
+                            .focus_visible(|s| s.border_color(cx.theme().ring))
+                            .hover(|s| s.bg(face.blend(cx.theme().foreground.opacity(0.08))))
+                            .active(|s| s.bg(face.blend(cx.theme().foreground.opacity(0.16))))
                             .on_click(cx.listener(move |this, _, window, cx| {
-                                this.change(window, cx, |config| {
-                                    if !config.keys.remove(&scan) {
-                                        config.keys.insert(scan);
+                                this.toggle_key(scan, window, cx)
+                            }))
+                            .on_key_down(cx.listener(
+                                move |this, event: &KeyDownEvent, window, cx| {
+                                    if matches!(event.keystroke.key.as_str(), "enter" | "space") {
+                                        if !event.is_held {
+                                            this.toggle_key(scan, window, cx);
+                                        }
+                                        cx.stop_propagation();
                                     }
-                                });
-                            })),
-                    ),
-                );
+                                },
+                            ))
+                    });
+                board = board.child(keycap);
                 left += width;
             }
         }

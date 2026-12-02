@@ -60,9 +60,6 @@ impl WardrobeView {
                         };
                         this.last_good = Some((this.outfit.clone(), this.action.clone()));
                         this.frames = Some(frames);
-                        if transition {
-                            this.playing = this.active;
-                        }
                         this.status.clear();
                         this.timer(cx);
                     }
@@ -102,7 +99,15 @@ impl WardrobeView {
             weapons: Some(self.slot.is_none()),
             search: Some(search),
         };
-        let all = resources.query_items(&query);
+        let all = resources
+            .query_items(&query)
+            .into_iter()
+            .filter(|item| {
+                self.slot.is_some()
+                    || self.selectors.weapon_type.is_empty()
+                    || item.weapon_type() == Some(self.selectors.weapon_type.as_str())
+            })
+            .collect::<Vec<_>>();
         self.total = all.len();
         if self.page * CATALOG_PAGE_SIZE >= self.total {
             self.page = 0;

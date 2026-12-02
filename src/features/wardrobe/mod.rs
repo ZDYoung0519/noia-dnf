@@ -25,6 +25,7 @@ mod icons;
 mod playback;
 mod preview_pixels;
 mod professions;
+mod selectors;
 mod session;
 mod settings;
 mod thumbnail_cache;
@@ -34,7 +35,7 @@ mod window;
 pub(crate) use window::open as open_window;
 
 const CATALOG_COLUMNS: usize = 12;
-const CATALOG_ROWS: usize = 7;
+const CATALOG_ROWS: usize = 8;
 const CATALOG_PAGE_SIZE: usize = CATALOG_COLUMNS * CATALOG_ROWS;
 
 pub struct OpenSettings;
@@ -76,6 +77,7 @@ pub struct WardrobeView {
     profession_icons: HashMap<CharacterId, Arc<RenderImage>>,
     icon_errors: HashMap<ItemId, String>,
     search: Entity<InputState>,
+    selectors: selectors::Selectors,
     presets: Vec<Preset>,
     builtins: Vec<Preset>,
     preset_error: Option<String>,

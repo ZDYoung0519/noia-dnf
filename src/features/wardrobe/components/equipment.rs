@@ -1,4 +1,6 @@
 use super::super::*;
+use super::style::choice_button;
+use gpui_kit::component::button::ButtonVariants as _;
 
 impl WardrobeView {
     #[inline(never)]
@@ -57,15 +59,19 @@ impl WardrobeView {
                 .text_color(cx.theme().muted_foreground)
                 .into_any_element(),
         };
-        Button::new(format!(
-            "equipped-{}",
-            slot.map(|s| s.folder()).unwrap_or("weapon")
-        ))
+        choice_button(
+            Button::new(format!(
+                "equipped-{}",
+                slot.map(|s| s.folder()).unwrap_or("weapon")
+            )),
+            self.slot == slot,
+            cx,
+        )
         .accessibility_label(format!("{part} · {name}"))
         .w(px(48.))
         .h(px(48.))
         .p_0()
-        .toggled(self.slot == slot)
+        .disabled(self.loading && self.character_transition())
         .tooltip(tip)
         .child(content)
         .on_click(cx.listener(move |this, _, _, cx| {
@@ -91,6 +97,11 @@ impl WardrobeView {
             let extra = match index {
                 0 => self.render_equipment_cell(None, cx),
                 1 => Button::new("aura-placeholder")
+                    .ghost()
+                    .border_1()
+                    .border_color(cx.theme().border.opacity(0.5))
+                    .bg(cx.theme().muted.opacity(0.35))
+                    .disabled(true)
                     .accessibility_label(label("光环 · 暂未接入", "Aura · Not available yet"))
                     .w(px(48.))
                     .h(px(48.))
@@ -121,7 +132,7 @@ impl WardrobeView {
         let mut slots = div()
             .flex()
             .flex_col()
-            .gap_1()
+            .gap_3()
             .w(px(204.))
             .h_full()
             .justify_center()
@@ -129,6 +140,8 @@ impl WardrobeView {
             .child(self.render_equipment_grid(cx));
         slots = slots.child(
             Button::new("restore-outfit")
+                .ghost()
+                .small()
                 .label(label("恢复基础装扮", "Restore defaults"))
                 .disabled(busy)
                 .on_click(cx.listener(|this, _, _, cx| {

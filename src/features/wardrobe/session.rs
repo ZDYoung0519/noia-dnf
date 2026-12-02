@@ -6,6 +6,9 @@ impl WardrobeView {
         self.outfit = Outfit::defaults(CharacterId::Gunner);
         self.action = "attack".into();
         self.rebuild(cx);
+        // Exercise playback as an explicit user play action; previews now start paused.
+        self.playing = true;
+        self.timer(cx);
         self.load_catalog(cx);
         self.load_gallery(cx);
     }
@@ -63,7 +66,7 @@ impl WardrobeView {
             status: String::new(),
             last_good: None,
             outfit: Outfit::defaults(CharacterId::Swordman),
-            action: "stay".into(),
+            action: "rest".into(),
             frames: None,
             frame: 0,
             playing: false,
@@ -76,6 +79,7 @@ impl WardrobeView {
             profession_icons: HashMap::new(),
             icon_errors: HashMap::new(),
             search,
+            selectors: selectors::Selectors::new(window, cx),
             presets,
             builtins: serde_json::from_str(include_str!("presets.json")).unwrap_or_default(),
             preset_error,
@@ -96,6 +100,7 @@ impl WardrobeView {
         self.tick_generation += 1;
         self.gallery.reset_client();
         self.resources = None;
+        self.selectors.character = None;
         self.frames = None;
         self.last_good = None;
         self.items.clear();
@@ -137,7 +142,8 @@ impl WardrobeView {
                         this.resources = Some(r);
                         this.load_profession_icons(cx);
                         this.outfit = Outfit::defaults(CharacterId::Swordman);
-                        this.action = "stay".into();
+                        this.action = "rest".into();
+                        this.selectors.weapon_type.clear();
                         this.rebuild(cx);
                         this.load_catalog(cx);
                         this.load_gallery(cx);
@@ -171,6 +177,9 @@ impl WardrobeView {
     }
     pub(super) fn timer(&mut self, cx: &mut Context<Self>) {
         self.tick_generation += 1;
+        if !self.active || !self.playing || self.frames.is_none() {
+            return;
+        }
         let generation = self.tick_generation;
         cx.spawn(async move |view, cx| {
             loop {
