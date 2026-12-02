@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "0.1.10",
+      "items": [
+        { "zh-CN": "测试版本，用于验证从 0.1.9 自动更新至 0.1.10：使用当前用户缓存目录下载安装包、下载完成后提示安装，以及下次启动时自动安装待更新版本并重启应用。", "en": "Test release for upgrading automatically from 0.1.9 to 0.1.10: downloading the installer to the current user's cache, prompting after download, and automatically installing the pending update and restarting the app on the next launch." }
+      ]
+    },
+    {
       "version": "0.1.9",
       "items": [
         { "zh-CN": "更新缓存迁移至当前用户的 LocalAppData\\Noia DNF\\updates 目录，修复普通权限下无法写入 Program Files 更新缓存的问题，并清理已安装版本的缓存。", "en": "Moved update downloads to the current user's LocalAppData\\Noia DNF\\updates directory, fixing write failures in Program Files when running without elevation. Cached installers for installed versions are cleaned up." },
