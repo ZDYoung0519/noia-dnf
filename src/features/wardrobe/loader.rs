@@ -14,7 +14,7 @@ impl WardrobeView {
         if transition {
             self.tick_generation += 1;
             self.playing = false;
-            self.status = label("正在加载职业…", "Loading character…");
+            self.status.clear();
         }
         let task = cx.background_executor().spawn(async move {
             let animation = resources
@@ -23,12 +23,12 @@ impl WardrobeView {
             let rendered = resources
                 .render_animation(&animation)
                 .map_err(|e| e.to_string())?;
-            let images = preview_pixels::fit(&rendered)?
+            let images = preview_pixels::stage(&rendered)?
                 .into_iter()
                 .map(|image| {
                     render_image(
-                        preview_pixels::WIDTH,
-                        preview_pixels::HEIGHT,
+                        preview_pixels::STAGE_WIDTH,
+                        preview_pixels::STAGE_HEIGHT,
                         image.into_raw(),
                     )
                 })

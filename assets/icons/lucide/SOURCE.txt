@@ -7,3 +7,6 @@ shirt.svg and box.svg were copied unchanged from gpui-kit-assets 0.10.0
 
 sword.svg, sparkles.svg, circle-dashed.svg and loader-circle.svg were copied
 unchanged from the same gpui-kit-assets 0.10.0 assets/icons directory.
+
+play.svg, pause.svg, folder.svg, folder-open.svg and circle-alert.svg were copied
+unchanged from gpui-kit-assets 0.10.0 assets/icons.

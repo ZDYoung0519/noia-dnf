@@ -1,6 +1,7 @@
 pub mod diagnostics;
 pub(crate) mod navigation;
 mod shell;
+mod sidebar_motion;
 pub mod state;
 #[cfg(windows)]
 pub mod tray;

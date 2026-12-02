@@ -10,7 +10,7 @@ use windows_sys::Win32::{
 };
 
 #[test]
-#[ignore = "Requires DNFC_CLIENT and an interactive Windows desktop; uses an isolated hidden window"]
+#[ignore = "Requires DNFC_CLIENT and an interactive Windows desktop; briefly shows an isolated unfocused window"]
 fn wardrobe_navigation_loads_and_draws() {
     const CHILD: &str = "NOIA_WARDROBE_TEST_CHILD";
     if std::env::var_os(CHILD).is_none() {
@@ -60,7 +60,7 @@ fn wardrobe_navigation_loads_and_draws() {
             crate::app::state::init(cx);
             let (main, view) = gpui_kit::open_window(
                 WindowOptions {
-                    show: false,
+                    show: true,
                     focus: false,
                     window_bounds: Some(gpui_kit::WindowBounds::Windowed(gpui_kit::Bounds::new(
                         gpui_kit::point(gpui_kit::px(0.), gpui_kit::px(0.)),
@@ -72,6 +72,18 @@ fn wardrobe_navigation_loads_and_draws() {
                 |window, cx| cx.new(|cx| AppView::new(window, cx)),
             )
             .unwrap();
+            // Hidden Windows windows can initially report CW_USEDEFAULT as their viewport size.
+            unsafe {
+                SetWindowPos(
+                    native_handle(main, cx),
+                    std::ptr::null_mut(),
+                    0,
+                    0,
+                    1440,
+                    860,
+                    SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOZORDER,
+                );
+            }
             view.update(cx, |this, cx| {
                 this.navigate(NavigationTarget::Window(WindowId::Wardrobe), cx)
             });
@@ -85,6 +97,28 @@ fn wardrobe_navigation_loads_and_draws() {
             );
             assert!(view.read(cx).selected == Page::Home);
             cx.spawn(async move |cx| {
+                cx.background_executor()
+                    .timer(Duration::from_millis(100))
+                    .await;
+                cx.update(|cx| {
+                    // Exercise navigation while an entry transition is in flight.
+                    for page in [Page::Settings, Page::RapidFire, Page::Settings, Page::Home] {
+                        view.update(cx, |this, cx| {
+                            this.select_page(page, cx);
+                            let started = this.nav_transition;
+                            this.select_page(page, cx);
+                            assert!(this.nav_transition == started);
+                        });
+                        let arena = main
+                            .update(cx, |_, window, cx| {
+                                window.refresh();
+                                window.draw(cx)
+                            })
+                            .unwrap();
+                        arena.clear(cx);
+                        assert!(view.read(cx).sidebar_motion.borrow().target.is_some());
+                    }
+                });
                 let started = std::time::Instant::now();
                 let mut ready_frames = 0;
                 let mut testing_attack = false;

@@ -1,4 +1,5 @@
 use super::super::*;
+use gpui_kit::component::button::ButtonVariants as _;
 
 impl WardrobeView {
     #[inline(never)]
@@ -6,8 +7,9 @@ impl WardrobeView {
         let busy = self.loading && self.character_transition();
         let mut canvas = div()
             .relative()
-            .w_full()
-            .h(px(192.))
+            .w(px(preview_pixels::STAGE_WIDTH as f32))
+            .flex_shrink_0()
+            .h(px(preview_pixels::STAGE_HEIGHT as f32))
             .flex()
             .items_center()
             .justify_center()
@@ -17,8 +19,8 @@ impl WardrobeView {
         if let Some(image) = self.frames.as_ref().and_then(|f| f.images.get(self.frame)) {
             canvas = canvas.child(
                 img(image.clone())
-                    .w(px(preview_pixels::WIDTH as f32))
-                    .h(px(preview_pixels::HEIGHT as f32)),
+                    .w(px(preview_pixels::STAGE_WIDTH as f32))
+                    .h(px(preview_pixels::STAGE_HEIGHT as f32)),
             );
         }
         if self.loading {
@@ -38,29 +40,41 @@ impl WardrobeView {
                     ),
             );
         }
-        div()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_w_0()
-            .items_center()
-            .justify_center()
-            .gap_2()
-            .child(canvas)
+        canvas
             .child(
-                Button::new("play-animation")
-                    .small()
-                    .label(if self.playing {
-                        label("暂停", "Pause")
-                    } else {
-                        label("播放", "Play")
-                    })
-                    .disabled(busy || self.frames.is_none())
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.playing = !this.playing;
-                        this.timer(cx);
-                        cx.notify();
-                    })),
+                div().absolute().top_2().left_2().child(
+                    Button::new("play-animation")
+                        .primary()
+                        .w(px(32.))
+                        .h(px(32.))
+                        .p_0()
+                        .tooltip(if self.playing {
+                            label("暂停", "Pause")
+                        } else {
+                            label("播放", "Play")
+                        })
+                        .accessibility_label(if self.playing {
+                            label("暂停", "Pause")
+                        } else {
+                            label("播放", "Play")
+                        })
+                        .icon(
+                            Icon::default()
+                                .size(px(18.))
+                                .text_color(cx.theme().primary_foreground)
+                                .path(if self.playing {
+                                    "icons/lucide/pause.svg"
+                                } else {
+                                    "icons/lucide/play.svg"
+                                }),
+                        )
+                        .disabled(busy || self.frames.is_none())
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.playing = !this.playing;
+                            this.timer(cx);
+                            cx.notify();
+                        })),
+                ),
             )
             .into_any_element()
     }

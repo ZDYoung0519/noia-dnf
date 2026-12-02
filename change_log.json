@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.1.6",
+      "items": [
+        { "zh-CN": "优化设置页布局，使用分组卡片展示通用设置和游戏资源，强化主题与语言的选中状态，整理客户端路径显示和操作按钮。", "en": "Redesigned Settings with grouped cards for general preferences and game resources, clearer theme and language selection, and improved client path display and controls." },
+        { "zh-CN": "统一侧边导航栏的项目宽度、间距和图标样式，新增选中指示条滑动效果。", "en": "Standardized sidebar item widths, spacing, and icon styling, and added a sliding selection indicator." },
+        { "zh-CN": "优化按键连发页面，键盘居中显示并新增静态立体外壳，重新排列提示和间隔设置，增加「清空所有」按钮。", "en": "Improved the rapid-fire page with a centered keyboard and a static dimensional case, reorganized hints and interval controls, and a new Clear all button." },
+        { "zh-CN": "优化试衣间预览和加载界面，统一各职业的显示比例并保留身高差异，调整预览区尺寸，放大穿戴图标，改用清晰的播放／暂停图标按钮。", "en": "Refined wardrobe previews and loading states, using a consistent scale that preserves height differences between classes, a resized preview area, larger equipped-item icons, and clearer play/pause controls." }
+      ]
+    },
+    {
       "version": "0.1.5",
       "items": [
         { "zh-CN": "新增试衣间功能，可从「休闲暖暖」打开独立窗口，读取本地经典版客户端资源，预览不同职业的时装、武器和动作，并一键应用套装预设。", "en": "Added a wardrobe in a separate window under Fashion. Load resources from your local DNF Classic client to preview outfits, weapons, and animations across character classes, and apply outfit presets with one click." },

@@ -5,7 +5,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const VERSION: &str = "available-rest-fit-v3";
+const VERSION: &str = "common-scale-rest-v4";
 const MAX_FILES: usize = 256;
 
 #[derive(Clone)]

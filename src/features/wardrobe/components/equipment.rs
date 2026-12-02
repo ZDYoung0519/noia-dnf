@@ -37,7 +37,7 @@ impl WardrobeView {
             });
         }
         let content = match icon {
-            Some(icon) => img(icon.image.clone()).size(px(28.)).into_any_element(),
+            Some(icon) => img(icon.image.clone()).size(px(44.)).into_any_element(),
             None if id.is_none() || id.is_some_and(|id| self.icon_errors.contains_key(&id)) => {
                 div()
                     .text_xs()
@@ -62,8 +62,8 @@ impl WardrobeView {
             slot.map(|s| s.folder()).unwrap_or("weapon")
         ))
         .accessibility_label(format!("{part} · {name}"))
-        .w(px(42.))
-        .h(px(42.))
+        .w(px(48.))
+        .h(px(48.))
         .p_0()
         .toggled(self.slot == slot)
         .tooltip(tip)
@@ -86,14 +86,14 @@ impl WardrobeView {
             [AvatarSlot::Chest, AvatarSlot::Coat, AvatarSlot::Skin],
             [AvatarSlot::Waist, AvatarSlot::Pants, AvatarSlot::Shoes],
         ];
-        let mut grid = div().flex().flex_col().gap_2();
+        let mut grid = div().flex().flex_col().gap_1();
         for (index, row) in rows.into_iter().enumerate() {
             let extra = match index {
                 0 => self.render_equipment_cell(None, cx),
                 1 => Button::new("aura-placeholder")
                     .accessibility_label(label("光环 · 暂未接入", "Aura · Not available yet"))
-                    .w(px(42.))
-                    .h(px(42.))
+                    .w(px(48.))
+                    .h(px(48.))
                     .p_0()
                     .tooltip(label("光环 · 暂未接入", "Aura · Not available yet"))
                     .child(
@@ -103,10 +103,10 @@ impl WardrobeView {
                             .child(label("光环", "Aura")),
                     )
                     .into_any_element(),
-                _ => div().size(px(42.)).flex_shrink_0().into_any_element(),
+                _ => div().size(px(48.)).flex_shrink_0().into_any_element(),
             };
             grid = grid.child(
-                div().flex().gap_2().child(extra).children(
+                div().flex().gap_1().child(extra).children(
                     row.into_iter()
                         .map(|slot| self.render_equipment_cell(Some(slot), cx)),
                 ),
@@ -121,8 +121,8 @@ impl WardrobeView {
         let mut slots = div()
             .flex()
             .flex_col()
-            .gap_2()
-            .w(px(208.))
+            .gap_1()
+            .w(px(204.))
             .h_full()
             .justify_center()
             .flex_shrink_0()

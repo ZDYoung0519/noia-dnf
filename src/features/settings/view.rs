@@ -4,7 +4,12 @@ use crate::{
     ui::language::text,
 };
 use gpui_kit::{
-    component::{ActiveTheme as _, Disableable as _, button::Button, switch::Switch},
+    component::{
+        ActiveTheme as _, Disableable as _, Icon, Sizable as _, StyledExt as _,
+        button::{Button, ButtonVariants as _},
+        switch::Switch,
+    },
+    prelude::FluentBuilder as _,
     *,
 };
 
@@ -82,112 +87,228 @@ impl SettingsView {
         })
         .detach();
     }
+
     #[inline(never)]
     fn general(&self, cx: &mut Context<Self>) -> AnyElement {
         let settings = cx.global::<AppState>().settings.clone();
-        let busy = cx.global::<AppState>().startup_busy;
-        div()
+        let themes = div()
             .flex()
-            .flex_col()
-            .gap_4()
-            .child(div().text_lg().child(text("settings.general")))
-            .child(div().child(text("settings.theme")))
-            .child(
-                div().flex().gap_2().children(
-                    [
-                        (ThemePreference::Dark, "settings.theme.dark"),
-                        (ThemePreference::Light, "settings.theme.light"),
-                        (ThemePreference::System, "settings.theme.system"),
-                    ]
-                    .into_iter()
-                    .map(|(theme, name)| {
-                        Button::new(name)
-                            .label(text(name))
-                            .toggled(settings.theme == theme)
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                this.save(|settings| settings.theme = theme, cx);
-                            }))
-                    }),
-                ),
+            .gap_1()
+            .p_1()
+            .rounded_lg()
+            .bg(cx.theme().muted)
+            .children(
+                [
+                    (ThemePreference::Dark, "settings.theme.dark"),
+                    (ThemePreference::Light, "settings.theme.light"),
+                    (ThemePreference::System, "settings.theme.system"),
+                ]
+                .into_iter()
+                .map(|(theme, name)| {
+                    Button::new(name)
+                        .small()
+                        .ghost()
+                        .label(text(name))
+                        .toggled(settings.theme == theme)
+                        .when(settings.theme == theme, |button| button.primary())
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.save(|s| s.theme = theme, cx);
+                        }))
+                }),
             )
-            .child(div().child(text("settings.language")))
-            .child(
-                div().flex().gap_2().children(
-                    [
-                        (Language::Chinese, "简体中文"),
-                        (Language::English, "English"),
-                    ]
-                    .into_iter()
-                    .map(|(language, label)| {
-                        Button::new(language.code())
-                            .label(label)
-                            .toggled(settings.language == language)
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                this.save(|settings| settings.language = language, cx);
-                            }))
-                    }),
-                ),
+            .into_any_element();
+        let languages = div()
+            .flex()
+            .gap_1()
+            .p_1()
+            .rounded_lg()
+            .bg(cx.theme().muted)
+            .children(
+                [
+                    (Language::Chinese, "简体中文"),
+                    (Language::English, "English"),
+                ]
+                .into_iter()
+                .map(|(language, label)| {
+                    Button::new(language.code())
+                        .small()
+                        .ghost()
+                        .label(label)
+                        .toggled(settings.language == language)
+                        .when(settings.language == language, |button| button.primary())
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.save(|s| s.language = language, cx);
+                        }))
+                }),
             )
+            .into_any_element();
+        let startup = Switch::new("autostart")
+            .accessibility_label(text("startup.label"))
+            .checked(settings.autostart)
+            .disabled(cx.global::<AppState>().startup_busy)
+            .on_change(cx.listener(|_, enabled, _, cx| state::set_autostart(*enabled, cx)))
+            .into_any_element();
+        section("settings.general", "icons/lucide/settings-2.svg", cx)
             .child(
-                Switch::new("autostart")
-                    .label(text("startup.label"))
-                    .checked(settings.autostart)
-                    .disabled(busy)
-                    .on_change(cx.listener(|_, enabled, _, cx| state::set_autostart(*enabled, cx))),
-            )
-            .child(
-                div()
-                    .text_sm()
-                    .text_color(cx.theme().muted_foreground)
-                    .child(text("startup.hint")),
+                card(cx)
+                    .child(row(
+                        "settings.theme",
+                        "settings.theme.hint",
+                        themes,
+                        true,
+                        cx,
+                    ))
+                    .child(row(
+                        "settings.language",
+                        "settings.language.hint",
+                        languages,
+                        true,
+                        cx,
+                    ))
+                    .child(row("startup.label", "startup.hint", startup, false, cx)),
             )
             .into_any_element()
     }
     #[inline(never)]
     fn client(&self, cx: &mut Context<Self>) -> AnyElement {
         let path = cx.global::<AppState>().settings.client_path.clone();
-        div()
-            .flex()
-            .flex_col()
-            .gap_3()
-            .child(div().text_lg().child(text("settings.client.title")))
-            .child(div().text_sm().child(text("settings.client.hint")))
+        let path_text = path
+            .as_ref()
+            .map(|p| super::path::display(p))
+            .unwrap_or_else(|| text("settings.client.empty").to_string());
+        section("settings.resources", "icons/lucide/folder.svg", cx)
             .child(
-                div().text_sm().child(
-                    path.as_ref()
-                        .map(|p| p.display().to_string())
-                        .unwrap_or_else(|| text("settings.client.empty").to_string()),
+                card(cx).child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap_4()
+                        .p_5()
+                        .child(description(
+                            "settings.client.title",
+                            "settings.client.hint",
+                            cx,
+                        ))
+                        .child(
+                            div()
+                                .id("client-path")
+                                .w_full()
+                                .min_w_0()
+                                .px_4()
+                                .py_3()
+                                .rounded_md()
+                                .border_1()
+                                .border_color(cx.theme().border)
+                                .bg(cx.theme().background)
+                                .text_sm()
+                                .overflow_x_scroll()
+                                .whitespace_nowrap()
+                                .child(path_text),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .flex_wrap()
+                                .items_center()
+                                .w_full()
+                                .justify_end()
+                                .gap_2()
+                                .child(
+                                    Button::new("choose-client")
+                                        .primary()
+                                        .icon(Icon::default().path("icons/lucide/folder-open.svg"))
+                                        .label(text(if self.client_busy {
+                                            "settings.client.loading"
+                                        } else {
+                                            "settings.client.choose"
+                                        }))
+                                        .disabled(self.client_busy)
+                                        .on_click(
+                                            cx.listener(|this, _, _, cx| this.choose_client(cx)),
+                                        ),
+                                )
+                                .child(
+                                    Button::new("clear-client")
+                                        .ghost()
+                                        .label(text("settings.client.clear"))
+                                        .disabled(self.client_busy || path.is_none())
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            if this.save(|s| s.client_path = None, cx) {
+                                                cx.emit(super::ClientChanged);
+                                            }
+                                        })),
+                                ),
+                        ),
                 ),
-            )
-            .child(
-                div()
-                    .flex()
-                    .gap_2()
-                    .child(
-                        Button::new("choose-client")
-                            .label(text(if self.client_busy {
-                                "settings.client.loading"
-                            } else {
-                                "settings.client.choose"
-                            }))
-                            .disabled(self.client_busy)
-                            .on_click(cx.listener(|this, _, _, cx| this.choose_client(cx))),
-                    )
-                    .child(
-                        Button::new("clear-client")
-                            .label(text("settings.client.clear"))
-                            .disabled(self.client_busy || path.is_none())
-                            .on_click(cx.listener(|this, _, _, cx| {
-                                if this.save(|settings| settings.client_path = None, cx) {
-                                    cx.emit(super::ClientChanged);
-                                }
-                            })),
-                    ),
             )
             .into_any_element()
     }
 }
+
+fn section(title: &'static str, icon: &'static str, cx: &App) -> Div {
+    div().flex().flex_col().w_full().gap_3().child(
+        div()
+            .flex()
+            .items_center()
+            .gap_2()
+            .text_xs()
+            .font_semibold()
+            .text_color(cx.theme().muted_foreground)
+            .child(Icon::default().path(icon).size(px(14.)))
+            .child(text(title)),
+    )
+}
+fn card(cx: &App) -> Div {
+    div()
+        .flex()
+        .flex_col()
+        .w_full()
+        .rounded_xl()
+        .border_1()
+        .border_color(cx.theme().border)
+        .bg(cx.theme().sidebar)
+}
+fn description(title: &'static str, hint: &'static str, cx: &App) -> Div {
+    div()
+        .flex()
+        .flex_col()
+        .gap_1()
+        .text_sm()
+        .child(div().font_medium().child(text(title)))
+        .child(
+            div()
+                .text_color(cx.theme().muted_foreground)
+                .child(text(hint)),
+        )
+}
+#[inline(never)]
+fn row(
+    title: &'static str,
+    hint: &'static str,
+    control: AnyElement,
+    border: bool,
+    cx: &App,
+) -> Div {
+    div()
+        .flex()
+        .flex_wrap()
+        .items_center()
+        .justify_between()
+        .gap_4()
+        .p_5()
+        .when(border, |row| {
+            row.border_b_1().border_color(cx.theme().border)
+        })
+        .child(
+            div()
+                .flex_1()
+                .min_w(px(200.))
+                .child(description(title, hint, cx)),
+        )
+        .child(div().flex_shrink_0().child(control))
+}
 impl Render for SettingsView {
+    #[inline(never)]
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let error = self
             .error
@@ -199,15 +320,44 @@ impl Render for SettingsView {
             .flex_col()
             .flex_1()
             .min_h_0()
+            .w_full()
             .overflow_y_scroll()
-            .p_8()
-            .gap_6()
-            .child(self.general(cx))
-            .child(self.client(cx))
-            .children(error.map(|error| {
+            .px_6()
+            .py_8()
+            .child(
                 div()
-                    .text_sm()
-                    .child(format!("{} {error}", text("settings.save_error")))
-            }))
+                    .flex()
+                    .flex_col()
+                    .w_full()
+                    .max_w(px(800.))
+                    .mx_auto()
+                    .gap_6()
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap_2()
+                            .mb_2()
+                            .child(div().text_2xl().font_semibold().child(text("nav.settings")))
+                            .child(
+                                div()
+                                    .text_sm()
+                                    .text_color(cx.theme().muted_foreground)
+                                    .child(text("settings.description")),
+                            ),
+                    )
+                    .child(self.general(cx))
+                    .child(self.client(cx))
+                    .children(error.map(|error| {
+                        div()
+                            .p_4()
+                            .rounded_lg()
+                            .border_1()
+                            .border_color(cx.theme().danger)
+                            .text_color(cx.theme().danger)
+                            .text_sm()
+                            .child(format!("{} {error}", text("settings.save_error")))
+                    })),
+            )
     }
 }

@@ -252,7 +252,7 @@ impl WardrobeView {
             .child(
                 div()
                     .flex()
-                    .h(px(244.))
+                    .h(px(preview_pixels::STAGE_HEIGHT as f32))
                     .flex_shrink_0()
                     .gap_3()
                     .child(self.render_stage(cx))

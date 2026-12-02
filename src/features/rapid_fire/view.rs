@@ -3,7 +3,7 @@ use crate::features::rapid_fire::engine::{Worker, WorkerStatus};
 use crate::ui::language::text;
 use gpui_kit::{
     component::{
-        ActiveTheme as _, Disableable as _, Sizable as _, WindowExt as _,
+        ActiveTheme as _, Disableable as _, Sizable as _, StyledExt as _, WindowExt as _,
         button::{Button, ButtonVariants as _},
         input::{InputEvent, InputState, NumberInput},
         scroll::ScrollableElement as _,
@@ -105,44 +105,95 @@ impl Keyboard {
             .update(cx, |slider, cx| slider.set_value(saved as f32, window, cx));
     }
 
-    fn controls(&self, window: &Window, cx: &Context<Self>) -> Div {
-        let slider_width = (window.viewport_size().width
-            - crate::ui::components::title_bar::SIDEBAR_WIDTH
-            - px(410.))
-        .clamp(px(58.), px(180.));
+    #[inline(never)]
+    fn controls(&self, cx: &Context<Self>) -> Div {
         div()
             .flex()
+            .flex_wrap()
             .items_center()
-            .justify_end()
-            .gap_3()
-            .child(text("repeat.interval"))
+            .justify_between()
+            .gap_4()
+            .p_4()
+            .rounded_lg()
+            .border_1()
+            .border_color(cx.theme().border)
+            .bg(cx.theme().sidebar)
             .child(
                 div()
-                    .w(slider_width)
-                    .child(Slider::new(&self.slider).accessibility_label(text("repeat.interval"))),
+                    .flex()
+                    .flex_col()
+                    .gap_1()
+                    .text_sm()
+                    .child(div().font_medium().child(text("repeat.interval")))
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(cx.theme().muted_foreground)
+                            .child(text("repeat.interval_hint")),
+                    ),
             )
             .child(
-                div().w(px(83.)).child(
-                    NumberInput::new(&self.interval_input)
-                        .small()
-                        .stepper(false)
-                        .accessibility_label(text("repeat.interval"))
-                        .suffix(div().text_xs().child("ms")),
-                ),
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_4()
+                    .child(div().w(px(160.)).child(
+                        Slider::new(&self.slider).accessibility_label(text("repeat.interval")),
+                    ))
+                    .child(
+                        div().w(px(96.)).child(
+                            NumberInput::new(&self.interval_input)
+                                .small()
+                                .stepper(false)
+                                .accessibility_label(text("repeat.interval"))
+                                .suffix(div().text_xs().child("ms")),
+                        ),
+                    ),
             )
+    }
+
+    #[inline(never)]
+    fn keyboard_case(&self, board: Div, unit: Pixels, cx: &Context<Self>) -> Div {
+        // Static shell: a raised rim and recessed plate, with one shadow for the whole keyboard.
+        let mut shell = div()
+            .relative()
+            .mx_auto()
+            .w(unit * 23. + px(48.))
+            .p_3()
+            .rounded_xl()
+            .border_1()
+            .border_b_4()
+            .border_color(cx.theme().border)
+            .bg(cx.theme().muted)
+            .shadow_sm()
             .child(
-                Switch::new("enable-repeat")
-                    .small()
-                    .checked(self.config.enabled)
-                    .label(text(if self.config.enabled {
-                        "repeat.on"
-                    } else {
-                        "repeat.off"
-                    }))
-                    .on_change(cx.listener(|this, checked, window, cx| {
-                        this.change(window, cx, |config| config.enabled = *checked);
-                    })),
-            )
+                div()
+                    .p_3()
+                    .rounded_lg()
+                    .border_1()
+                    .border_color(cx.theme().border)
+                    .bg(cx.theme().background)
+                    .child(board),
+            );
+        for (left, top) in [(true, true), (false, true), (true, false), (false, false)] {
+            let screw = div()
+                .absolute()
+                .size(px(3.))
+                .rounded_full()
+                .bg(cx.theme().border);
+            let screw = if left {
+                screw.left(px(5.))
+            } else {
+                screw.right(px(5.))
+            };
+            let screw = if top {
+                screw.top(px(5.))
+            } else {
+                screw.bottom(px(5.))
+            };
+            shell = shell.child(screw);
+        }
+        shell
     }
 
     fn restart(&mut self) {
@@ -172,8 +223,9 @@ impl Keyboard {
             eprintln!("Saving key repeat settings: {error}");
             window.push_notification(text("repeat.save_error"), cx);
             // Always honor an explicit stop for this session.
-            if self.config.enabled && !config.enabled {
-                self.config.enabled = false;
+            if (self.config.enabled && !config.enabled) || config.keys.is_empty() {
+                self.config.enabled = config.enabled;
+                self.config.keys = config.keys;
                 self.restart();
             }
         } else {
@@ -189,9 +241,14 @@ impl Render for Keyboard {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let available = window.viewport_size().width
             - crate::ui::components::title_bar::SIDEBAR_WIDTH
-            - px(64.);
+            - px(112.);
         let unit = (available / 23.).clamp(px(40.), px(54.));
-        let mut board = div().relative().flex_shrink_0().w(unit * 23.).h(unit * 6.5);
+        let mut board = div()
+            .mx_auto()
+            .relative()
+            .flex_shrink_0()
+            .w(unit * 23.)
+            .h(unit * 6.5);
         for (row, &(start, top, keys)) in ROWS.iter().enumerate() {
             let mut left = start;
             for (column, &Key(label, scan, width, height)) in keys.iter().enumerate() {
@@ -212,6 +269,8 @@ impl Render for Keyboard {
                         button
                             .w(unit * width - px(4.))
                             .h(unit * height - px(4.))
+                            .rounded_md()
+                            .border_b_2()
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 this.change(window, cx, |config| {
                                     if !config.keys.remove(&scan) {
@@ -224,69 +283,123 @@ impl Render for Keyboard {
                 left += width;
             }
         }
-        let content = div()
-            .flex()
-            .flex_col()
-            .flex_1()
-            .min_h_0()
-            .p_6()
-            .min_w_0()
-            .child(
-                div()
-                    .flex()
-                    .flex_1()
-                    .items_start()
-                    .justify_between()
-                    .gap_3()
-                    .child(div().text_sm().child(text("keyboard.hint")))
-                    .child(
-                        div()
-                            .text_sm()
-                            .text_color(cx.theme().muted_foreground)
-                            .child(
-                                rust_i18n::t!("keyboard.count", count = self.config.keys.len())
-                                    .into_owned(),
-                            ),
-                    ),
-            )
-            .child(
-                div()
-                    .w_full()
-                    .flex_shrink_0()
-                    .child(board)
-                    .overflow_x_scrollbar(),
-            )
-            .child(
-                div()
-                    .flex()
-                    .flex_1()
-                    .items_end()
-                    .text_sm()
-                    .text_color(cx.theme().muted_foreground)
-                    .children(if self.load_failed {
-                        Some(text("repeat.load_error"))
-                    } else if self.status.higher_integrity.load(Ordering::Relaxed) {
-                        Some(text("repeat.higher_integrity"))
-                    } else if self.status.failed.load(Ordering::Relaxed) {
-                        Some(text("repeat.failed"))
-                    } else {
-                        None
-                    }),
-            );
+        let board = self.keyboard_case(board, unit, cx);
+        let error = if self.load_failed {
+            Some(text("repeat.load_error"))
+        } else if self.status.higher_integrity.load(Ordering::Relaxed) {
+            Some(text("repeat.higher_integrity"))
+        } else if self.status.failed.load(Ordering::Relaxed) {
+            Some(text("repeat.failed"))
+        } else {
+            None
+        };
         div()
             .flex()
             .flex_col()
             .flex_1()
             .min_h_0()
             .min_w_0()
+            .p_6()
+            .gap_5()
             .child(
-                crate::ui::components::page_header::page_header(
-                    crate::app::navigation::Page::RapidFire,
-                    cx,
-                )
-                .flex_wrap()
-                .child(self.controls(window, cx)),
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .justify_between()
+                    .gap_3()
+                    .child(
+                        div()
+                            .text_2xl()
+                            .font_semibold()
+                            .child(text("nav.rapid_fire")),
+                    )
+                    .child(
+                        Switch::new("enable-repeat")
+                            .checked(self.config.enabled)
+                            .label(text(if self.config.enabled {
+                                "repeat.on"
+                            } else {
+                                "repeat.off"
+                            }))
+                            .on_change(cx.listener(|this, checked, window, cx| {
+                                this.change(window, cx, |config| config.enabled = *checked);
+                            })),
+                    ),
             )
-            .child(content)
+            .child(self.controls(cx))
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .justify_between()
+                    .gap_3()
+                    .child(
+                        div()
+                            .text_sm()
+                            .text_color(cx.theme().muted_foreground)
+                            .child(text("keyboard.hint")),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .px_3()
+                                    .py_1()
+                                    .rounded_full()
+                                    .bg(cx.theme().muted)
+                                    .text_xs()
+                                    .child(
+                                        rust_i18n::t!(
+                                            "keyboard.count",
+                                            count = self.config.keys.len()
+                                        )
+                                        .into_owned(),
+                                    ),
+                            )
+                            .child(
+                                Button::new("clear-all-keys")
+                                    .small()
+                                    .outline()
+                                    .label(text("keyboard.clear_all"))
+                                    .disabled(self.config.keys.is_empty())
+                                    .on_click(cx.listener(|this, _, window, cx| {
+                                        this.change(window, cx, |config| config.keys.clear());
+                                    })),
+                            ),
+                    ),
+            )
+            .child(
+                div()
+                    .id("keyboard-area")
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_h_0()
+                    .min_w_0()
+                    .overflow_y_scroll()
+                    .child(
+                        div()
+                            .my_auto()
+                            .w_full()
+                            .flex_shrink_0()
+                            .py_6()
+                            .child(div().w_full().child(board).overflow_x_scrollbar()),
+                    ),
+            )
+            .children(error.map(|message| {
+                div()
+                    .p_3()
+                    .rounded_lg()
+                    .border_1()
+                    .border_color(cx.theme().danger)
+                    .text_color(cx.theme().danger)
+                    .text_sm()
+                    .child(message)
+            }))
     }
 }
