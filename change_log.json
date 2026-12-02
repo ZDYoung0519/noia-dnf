@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "0.1.8",
+      "items": [
+        { "zh-CN": "测试版本，用于验证自动检查更新、下载安装包、下载完成后提示安装，以及下次启动时自动安装待更新版本并重启应用的完整流程。", "en": "Test release for verifying automatic update checks, installer downloads, installation prompts after downloading, and automatic installation of pending updates with an app restart on the next launch." }
+      ]
+    },
+    {
       "version": "0.1.7",
       "items": [
         { "zh-CN": "优化应用界面，新增侧边栏展开与折叠、标题栏语言与主题切换，调整试衣间布局、职业选择、装扮筛选和翻页交互。", "en": "Refined the app interface with a collapsible sidebar, title-bar language and theme controls, and improved wardrobe layout, class selection, outfit filters, and pagination." },
