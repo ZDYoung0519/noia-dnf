@@ -22,7 +22,7 @@ use std::{
 use windows_sys::Win32::{
     System::Com::CoTaskMemFree,
     UI::Shell::{
-        FOLDERID_ProgramFilesX64, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, SHGetKnownFolderPath,
+        FOLDERID_LocalAppData, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, SHGetKnownFolderPath,
         ShellExecuteExW,
     },
 };
@@ -124,14 +124,13 @@ pub fn check(releases: &str, current: &str) -> Result<Check> {
     routes::check(releases, &current)
 }
 
-// The app launches the installer elevated. Stage it under the system Program Files
-// directory so ordinary processes cannot change the verified file or plant DLLs beside it.
+// Downloads must be writable without elevating the application. Pending records
+// in this user-owned directory are reauthenticated before preparing an installer.
 fn cache_dir() -> Result<PathBuf> {
     let mut ptr = std::ptr::null_mut();
-    let hr = unsafe {
-        SHGetKnownFolderPath(&FOLDERID_ProgramFilesX64, 0, std::ptr::null_mut(), &mut ptr)
-    };
-    ensure!(hr >= 0, "Could not locate Program Files ({hr:#x})");
+    let hr =
+        unsafe { SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, std::ptr::null_mut(), &mut ptr) };
+    ensure!(hr >= 0, "Could not locate local application data ({hr:#x})");
     let path = unsafe {
         let mut len = 0;
         while *ptr.add(len) != 0 {
@@ -141,7 +140,7 @@ fn cache_dir() -> Result<PathBuf> {
         CoTaskMemFree(ptr.cast());
         PathBuf::from(path)
     };
-    Ok(path.join("Noia DNF Update Cache"))
+    Ok(path.join("Noia DNF").join("updates"))
 }
 
 fn remove_old_installers(dir: &Path, current: &Version) {
@@ -311,6 +310,28 @@ pub fn launch(prepared: &Installer) -> Result<()> {
 mod tests {
     use super::*;
     const RELEASES: &str = "https://github.com/example/noia/releases";
+
+    #[test]
+    fn user_cache_is_writable_and_cleanup_preserves_newer_packages() {
+        let cache = cache_dir().unwrap();
+        assert!(cache.is_absolute());
+        assert!(cache.ends_with(Path::new("Noia DNF").join("updates")));
+        fs::create_dir_all(&cache).unwrap();
+        let dir = tempfile::tempdir_in(&cache).unwrap();
+        for version in ["0.1.8", "0.1.9", "0.1.10"] {
+            fs::write(
+                dir.path().join(filename(&Version::parse(version).unwrap())),
+                b"test",
+            )
+            .unwrap();
+        }
+        fs::write(dir.path().join("unrelated.txt"), b"keep").unwrap();
+        remove_old_installers(dir.path(), &Version::new(0, 1, 9));
+        assert!(!dir.path().join(filename(&Version::new(0, 1, 8))).exists());
+        assert!(!dir.path().join(filename(&Version::new(0, 1, 9))).exists());
+        assert!(dir.path().join(filename(&Version::new(0, 1, 10))).exists());
+        assert!(dir.path().join("unrelated.txt").exists());
+    }
 
     fn manifest(version: &str) -> serde_json::Value {
         serde_json::json!({

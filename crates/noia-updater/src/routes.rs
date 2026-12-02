@@ -30,7 +30,43 @@ struct GithubRelease {
 struct GithubAsset {
     name: String,
     id: u64,
+    size: u64,
     digest: Option<String>,
+}
+
+// A local pending.json can be edited by the current user. Authenticate the
+// expected installer bytes with the canonical release before using that record.
+pub(super) fn verify_cached(releases: &str, release: &super::Release) -> Result<()> {
+    let repository = releases
+        .strip_prefix("https://github.com/")
+        .and_then(|s| s.strip_suffix("/releases"))
+        .context("Expected a GitHub releases URL")?;
+    let bytes = fetch(
+        &client(Duration::from_secs(10))?,
+        &format!(
+            "https://api.github.com/repos/{repository}/releases/tags/v{}",
+            release.version
+        ),
+        "application/vnd.github+json",
+    )?;
+    let github: GithubRelease = serde_json::from_slice(&bytes)?;
+    verify_asset(&github, release)
+}
+
+fn verify_asset(github: &GithubRelease, release: &super::Release) -> Result<()> {
+    let asset = github
+        .asset(&filename(&release.version))
+        .context("Missing published installer")?;
+    ensure!(
+        asset.size == release.asset.size
+            && asset
+                .digest
+                .as_deref()
+                .is_some_and(|digest| digest
+                    .eq_ignore_ascii_case(&format!("sha256:{}", release.asset.sha256))),
+        "Cached update does not match the published installer"
+    );
+    Ok(())
 }
 
 impl GithubRelease {
@@ -161,6 +197,35 @@ pub(super) fn check(releases: &str, current: &Version) -> Result<Check> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cached_record_must_match_published_size_and_digest() {
+        let release = super::super::Release {
+            version: Version::new(0, 1, 9),
+            asset: super::super::Asset {
+                url: String::new(),
+                size: 3,
+                sha256: format!("{:x}", Sha256::digest(b"abc")),
+            },
+            downloads: vec![],
+        };
+        let mut github = GithubRelease {
+            assets: vec![GithubAsset {
+                name: filename(&release.version),
+                id: 1,
+                size: 3,
+                digest: Some(digest(b"abc")),
+            }],
+        };
+        assert!(verify_asset(&github, &release).is_ok());
+        github.assets[0].size = 4;
+        assert!(verify_asset(&github, &release).is_err());
+        github.assets[0].size = 3;
+        github.assets[0].digest = Some(digest(b"bad"));
+        assert!(verify_asset(&github, &release).is_err());
+        github.assets[0].digest = None;
+        assert!(verify_asset(&github, &release).is_err());
+    }
 
     #[test]
     fn only_current_authenticated_channels_are_ranked_by_latency() {

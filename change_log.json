@@ -1,6 +1,13 @@
 {
   "releases": [
     {
+      "version": "0.1.9",
+      "items": [
+        { "zh-CN": "更新缓存迁移至当前用户的 LocalAppData\\Noia DNF\\updates 目录，修复普通权限下无法写入 Program Files 更新缓存的问题，并清理已安装版本的缓存。", "en": "Moved update downloads to the current user's LocalAppData\\Noia DNF\\updates directory, fixing write failures in Program Files when running without elevation. Cached installers for installed versions are cleaned up." },
+        { "zh-CN": "测试自动下载、安装提示及下次启动自动安装并重启的流程。恢复待安装更新时联网核对 GitHub 发布信息，并校验安装包大小与 SHA-256。", "en": "Test release for automatic downloads, installation prompts, and installation with restart on the next launch. Restored updates are checked online against GitHub release metadata and verified by size and SHA-256." }
+      ]
+    },
+    {
       "version": "0.1.8",
       "items": [
         { "zh-CN": "测试版本，用于验证自动检查更新、下载安装包、下载完成后提示安装，以及下次启动时自动安装待更新版本并重启应用的完整流程。", "en": "Test release for verifying automatic update checks, installer downloads, installation prompts after downloading, and automatic installation of pending updates with an app restart on the next launch." }

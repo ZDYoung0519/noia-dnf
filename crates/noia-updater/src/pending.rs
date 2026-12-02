@@ -2,7 +2,7 @@ use super::*;
 
 const RECORD: &str = "pending.json";
 
-// Keep the receipt with the installer in the existing protected cache. Commit it
+// Keep the receipt with the installer in the per-user cache. Commit it
 // only after a complete, verified download; partial downloads cannot be resumed as ready.
 pub(super) fn save(dir: &Path, release: &Release) -> Result<()> {
     let mut file = tempfile::NamedTempFile::new_in(dir)?;
@@ -19,9 +19,14 @@ pub(super) fn save(dir: &Path, release: &Release) -> Result<()> {
     Ok(())
 }
 
-/// Restore an already-downloaded update offline, rechecking version, size and SHA-256.
+/// Restore a downloaded update after authenticating its metadata with GitHub.
 pub fn pending(releases: &str, current: &str) -> Result<Option<Installer>> {
-    load(&cache_dir()?, releases, &Version::parse(current)?)
+    let dir = cache_dir()?;
+    let current = Version::parse(current)?;
+    remove_old_installers(&dir, &current);
+    load(&dir, releases, &current, |release| {
+        routes::verify_cached(releases, release)
+    })
 }
 
 /// Try a recovered package once per installed copy. Returning false means an
@@ -66,25 +71,33 @@ fn automatic_in(
     Ok(true)
 }
 
-fn load(dir: &Path, releases: &str, current: &Version) -> Result<Option<Installer>> {
+fn load(
+    dir: &Path,
+    releases: &str,
+    current: &Version,
+    authenticate: impl FnOnce(&Release) -> Result<()>,
+) -> Result<Option<Installer>> {
     let file = match fs::File::open(dir.join(RECORD)) {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(error.into()),
     };
     let mut bytes = Vec::new();
-    file.take(MAX_MANIFEST + 1).read_to_end(&mut bytes)?;
+    (&file).take(MAX_MANIFEST + 1).read_to_end(&mut bytes)?;
+    drop(file);
     ensure!(
         bytes.len() as u64 <= MAX_MANIFEST,
         "Pending update record too large"
     );
     let Some(release) = parse_manifest(&bytes, current, releases)?.update else {
+        let _ = fs::remove_file(dir.join(RECORD));
         return Ok(None);
     };
     let path = dir.join(filename(&release.version));
     if !path.try_exists()? {
         return Ok(None);
     }
+    authenticate(&release)?;
     Installer::open(&path, &release.version, &release.asset).map(Some)
 }
 
@@ -92,6 +105,10 @@ fn load(dir: &Path, releases: &str, current: &Version) -> Result<Option<Installe
 mod tests {
     use super::*;
     const RELEASES: &str = "https://github.com/example/noia/releases";
+
+    fn load(dir: &Path, releases: &str, current: &Version) -> Result<Option<Installer>> {
+        super::load(dir, releases, current, |_| Ok(()))
+    }
 
     #[test]
     fn automatic_install_runs_once_and_failed_attempts_still_allow_manual_retry() {
@@ -151,13 +168,22 @@ mod tests {
         assert_eq!(restored.version(), &release.version);
         assert!(fs::write(&path, b"bad").is_err());
         drop(restored);
+        assert!(
+            super::load(dir.path(), RELEASES, &current, |_| bail!(
+                "Unauthenticated metadata"
+            ))
+            .is_err()
+        );
         for current in ["0.2.0", "0.2.0+rebuilt", "0.3.0"] {
+            save(dir.path(), &release).unwrap();
             assert!(
                 load(dir.path(), RELEASES, &Version::parse(current).unwrap())
                     .unwrap()
                     .is_none()
             );
+            assert!(!dir.path().join(RECORD).exists());
         }
+        save(dir.path(), &release).unwrap();
         for bytes in [b"ab".as_slice(), b"bad".as_slice(), b"abcd".as_slice()] {
             fs::write(&path, bytes).unwrap();
             assert!(load(dir.path(), RELEASES, &current).is_err());
