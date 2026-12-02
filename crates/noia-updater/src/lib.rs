@@ -1,23 +1,30 @@
 #![cfg(windows)]
+mod pending;
 mod routes;
 use anyhow::{Context, Result, bail, ensure};
+pub use pending::{launch_automatic, pending};
 use reqwest::blocking::Client;
 use semver::Version;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     ffi::{OsStr, OsString},
     fs,
     io::{Read, Write},
-    os::windows::{ffi::OsStringExt, fs::OpenOptionsExt, process::CommandExt},
+    os::windows::{
+        ffi::{OsStrExt, OsStringExt},
+        fs::OpenOptionsExt,
+    },
     path::{Path, PathBuf},
-    process::Command,
     time::Duration,
 };
 use windows_sys::Win32::{
     System::Com::CoTaskMemFree,
-    UI::Shell::{FOLDERID_ProgramFilesX64, SHGetKnownFolderPath},
+    UI::Shell::{
+        FOLDERID_ProgramFilesX64, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, SHGetKnownFolderPath,
+        ShellExecuteExW,
+    },
 };
 
 const MAX_MANIFEST: u64 = 1024 * 1024;
@@ -38,7 +45,7 @@ pub struct Changelog {
     pub items: Vec<BTreeMap<String, String>>,
 }
 
-#[derive(Clone, Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
 struct Asset {
     url: String,
     size: u64,
@@ -189,16 +196,24 @@ fn copy_verified(
 
 pub struct Installer {
     path: PathBuf,
+    version: Version,
+    sha256: String,
     _verified_file: fs::File,
 }
 
 impl Installer {
-    fn open(path: &Path, asset: &Asset) -> Result<Self> {
+    pub fn version(&self) -> &Version {
+        &self.version
+    }
+
+    fn open(path: &Path, version: &Version, asset: &Asset) -> Result<Self> {
         // Keep this read-only share open until CreateProcess has mapped the same file.
         let file = fs::File::options().read(true).share_mode(1).open(path)?;
         copy_verified(&file, std::io::sink(), asset, |_| {})?;
         Ok(Self {
             path: path.to_owned(),
+            version: version.clone(),
+            sha256: asset.sha256.clone(),
             _verified_file: file,
         })
     }
@@ -228,7 +243,8 @@ fn download_from<R: Read>(
     mut request: impl FnMut(&str) -> Result<R>,
 ) -> Result<Installer> {
     let path = dir.join(filename(&release.version));
-    if let Ok(cached) = Installer::open(&path, &release.asset) {
+    if let Ok(cached) = Installer::open(&path, &release.version, &release.asset) {
+        pending::save(dir, &release)?;
         return Ok(cached);
     }
     let mut errors = Vec::new();
@@ -243,7 +259,9 @@ fn download_from<R: Read>(
         }
         file.as_file().sync_all()?;
         drop(file.persist(&path)?);
-        return Installer::open(&path, &release.asset);
+        let installer = Installer::open(&path, &release.version, &release.asset)?;
+        pending::save(dir, &release)?;
+        return Ok(installer);
     }
     bail!("All installer downloads failed: {}", errors.join(", "))
 }
@@ -258,13 +276,34 @@ pub fn launch(prepared: &Installer) -> Result<()> {
         bail!("Expected the executable to be named noia-dnf.exe");
     }
     // NSIS requires /D= to be the final argument, unquoted even for paths with spaces.
-    let mut directory = OsString::from("/D=");
-    directory.push(exe.parent().context("Missing application directory")?);
-    Command::new(installer)
-        .current_dir(installer.parent().context("Missing installer directory")?)
-        .arg(format!("/NOIAUPDATE={}", std::process::id()))
-        .raw_arg(directory)
-        .spawn()?;
+    let mut parameters = OsString::from(format!("/NOIAUPDATE={} /D=", std::process::id()));
+    parameters.push(exe.parent().context("Missing application directory")?);
+    let wide = |s: &OsStr| s.encode_wide().chain(Some(0)).collect::<Vec<_>>();
+    let file = wide(installer.as_os_str());
+    let directory = wide(
+        installer
+            .parent()
+            .context("Missing installer directory")?
+            .as_os_str(),
+    );
+    let parameters = wide(&parameters);
+    let verb = wide(OsStr::new("runas"));
+    // The app remains unelevated; only the installer requests UAC.
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
+        fMask: SEE_MASK_NOASYNC,
+        lpVerb: verb.as_ptr(),
+        lpFile: file.as_ptr(),
+        lpParameters: parameters.as_ptr(),
+        lpDirectory: directory.as_ptr(),
+        nShow: 1,
+        ..Default::default()
+    };
+    ensure!(
+        unsafe { ShellExecuteExW(&mut info) } != 0,
+        "Could not start installer: {}",
+        std::io::Error::last_os_error()
+    );
     Ok(())
 }
 
@@ -349,7 +388,7 @@ mod tests {
         .unwrap();
         assert_eq!(attempted, ["broken", "corrupt", "good"]);
         assert_eq!(fs::read(installer.path).unwrap(), b"abc");
-        assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
+        assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 2);
     }
 
     #[test]

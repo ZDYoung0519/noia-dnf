@@ -1,6 +1,13 @@
 {
   "releases": [
     {
+      "version": "0.1.7",
+      "items": [
+        { "zh-CN": "优化应用界面，新增侧边栏展开与折叠、标题栏语言与主题切换，调整试衣间布局、职业选择、装扮筛选和翻页交互。", "en": "Refined the app interface with a collapsible sidebar, title-bar language and theme controls, and improved wardrobe layout, class selection, outfit filters, and pagination." },
+        { "zh-CN": "优化自动更新与安装流程：下载完成后弹窗提示安装；启动时发现上次已下载但未安装的更新，校验后自动安装并重启应用。安装失败或取消权限确认时保留手动更新入口，避免反复自动安装。", "en": "Improved updates and installation: completed downloads now prompt for installation. On startup, previously downloaded updates are verified and installed automatically before restarting the app. If installation cannot start or permission is declined, manual updating remains available without repeated automatic attempts." }
+      ]
+    },
+    {
       "version": "0.1.6",
       "items": [
         { "zh-CN": "优化设置页布局，使用分组卡片展示通用设置和游戏资源，强化主题与语言的选中状态，整理客户端路径显示和操作按钮。", "en": "Redesigned Settings with grouped cards for general preferences and game resources, clearer theme and language selection, and improved client path display and controls." },
