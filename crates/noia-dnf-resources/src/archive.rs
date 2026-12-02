@@ -148,11 +148,19 @@ impl ResourceArchive {
     pub fn script_count(&self) -> usize {
         self.scripts.values().map(Vec::len).sum()
     }
+    /// Hash/UTF-16-length keys for diagnostics; hashes do not recover original paths.
+    pub fn script_keys(&self) -> impl Iterator<Item = (i32, u16)> + '_ {
+        self.scripts.keys().copied()
+    }
     pub fn atlas_count(&self) -> usize {
         self.atlases.len()
     }
     pub fn contains_atlas(&self, path: &str) -> bool {
         self.atlases.contains_key(&canonical_key(path))
+    }
+    /// Logical names present in the atlas header; does not load atlas records.
+    pub fn atlas_paths(&self) -> impl Iterator<Item = &str> + '_ {
+        self.atlases.keys().map(String::as_str)
     }
     pub fn script_location(&self, path: &str) -> Result<RecordLocation> {
         let path = canonical_key(path);

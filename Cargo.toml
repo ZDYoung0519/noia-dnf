@@ -4,7 +4,7 @@ resolver = "3"
 
 [package]
 name = "noia-dnf"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 
 [dependencies]
@@ -30,3 +30,11 @@ winresource = "0.1"
 
 [target."cfg(windows)".dev-dependencies]
 windows = { version = "0.62", features = ["Win32_UI_Input_Ime"] }
+
+# Keep UI iteration fast, but do not run CPU texture decoding/compositing unoptimized.
+# These overrides also apply to tests; release builds already optimize these crates.
+[profile.dev.package.noia-dnf-resources]
+opt-level = 2
+
+[profile.dev.package.texture2ddecoder]
+opt-level = 3

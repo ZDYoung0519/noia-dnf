@@ -1,0 +1,330 @@
+[
+  {
+    "name": "暗黑魔界郡主",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000162
+        },
+        "Hair": {
+          "Item": 1030010158
+        },
+        "Face": {
+          "Item": 1030020119
+        },
+        "Chest": {
+          "Item": 1030060136
+        },
+        "Coat": {
+          "Item": 1030030181
+        },
+        "Pants": {
+          "Item": 1030040178
+        },
+        "Waist": {
+          "Item": 1030070137
+        },
+        "Shoes": {
+          "Item": 1030050172
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌圣灵审判",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000183
+        },
+        "Hair": {
+          "Item": 1040010155
+        },
+        "Face": {
+          "Item": 1040020143
+        },
+        "Chest": {
+          "Item": 1040060154
+        },
+        "Coat": {
+          "Item": 1040030175
+        },
+        "Pants": {
+          "Item": 1040040168
+        },
+        "Waist": {
+          "Item": 1040070139
+        },
+        "Shoes": {
+          "Item": 1040050167
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明圣灵审判",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000184
+        },
+        "Hair": {
+          "Item": 1040010156
+        },
+        "Face": {
+          "Item": 1040020144
+        },
+        "Chest": {
+          "Item": 1040060155
+        },
+        "Coat": {
+          "Item": 1040030176
+        },
+        "Pants": {
+          "Item": 1040040169
+        },
+        "Waist": {
+          "Item": 1040070140
+        },
+        "Shoes": {
+          "Item": 1040050168
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑天界战魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000033
+        },
+        "Hair": {
+          "Item": 1050010032
+        },
+        "Face": {
+          "Item": 1050020031
+        },
+        "Chest": {
+          "Item": 1050060030
+        },
+        "Coat": {
+          "Item": 1050030032
+        },
+        "Pants": {
+          "Item": 1050040032
+        },
+        "Waist": {
+          "Item": 1050070031
+        },
+        "Shoes": {
+          "Item": 1050050032
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金天界战魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000034
+        },
+        "Hair": {
+          "Item": 1050010033
+        },
+        "Face": {
+          "Item": 1050020032
+        },
+        "Chest": {
+          "Item": 1050060031
+        },
+        "Coat": {
+          "Item": 1050030033
+        },
+        "Pants": {
+          "Item": 1050040033
+        },
+        "Waist": {
+          "Item": 1050070032
+        },
+        "Shoes": {
+          "Item": 1050050033
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "商城 · 蓝色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000017
+        },
+        "Hair": {
+          "Item": 1050010018
+        },
+        "Face": {
+          "Item": 1050020016
+        },
+        "Chest": {
+          "Item": 1050060016
+        },
+        "Coat": {
+          "Item": 1050030018
+        },
+        "Pants": {
+          "Item": 1050040018
+        },
+        "Waist": {
+          "Item": 1050070017
+        },
+        "Shoes": {
+          "Item": 1050050018
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1810 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400289, 32300297, 32500269, 32600289, 32100297, 32200297, 32700289, 32800291。"
+  },
+  {
+    "name": "商城 · 金色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000018
+        },
+        "Hair": {
+          "Item": 1050010019
+        },
+        "Face": {
+          "Item": 1050020017
+        },
+        "Chest": {
+          "Item": 1050060017
+        },
+        "Coat": {
+          "Item": 1050030019
+        },
+        "Pants": {
+          "Item": 1050040019
+        },
+        "Waist": {
+          "Item": 1050070018
+        },
+        "Shoes": {
+          "Item": 1050050019
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1820 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400290, 32300298, 32500270, 32600290, 32100298, 32200298, 32700290, 32800292。"
+  },
+  {
+    "name": "商城 · 粉色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000019
+        },
+        "Hair": {
+          "Item": 1050010020
+        },
+        "Face": {
+          "Item": 1050020018
+        },
+        "Chest": {
+          "Item": 1050060018
+        },
+        "Coat": {
+          "Item": 1050030020
+        },
+        "Pants": {
+          "Item": 1050040020
+        },
+        "Waist": {
+          "Item": 1050070019
+        },
+        "Shoes": {
+          "Item": 1050050020
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1830 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400291, 32300299, 32500271, 32600291, 32100299, 32200299, 32700291, 32800293。"
+  },
+  {
+    "name": "商城 · 黑色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000020
+        },
+        "Hair": {
+          "Item": 1050010021
+        },
+        "Face": {
+          "Item": 1050020019
+        },
+        "Chest": {
+          "Item": 1050060019
+        },
+        "Coat": {
+          "Item": 1050030021
+        },
+        "Pants": {
+          "Item": 1050040021
+        },
+        "Waist": {
+          "Item": 1050070020
+        },
+        "Shoes": {
+          "Item": 1050050021
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1840 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400292, 32300300, 32500272, 32600292, 32100300, 32200300, 32700292, 32800294。"
+  }
+]

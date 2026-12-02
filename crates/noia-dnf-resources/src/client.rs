@@ -133,6 +133,18 @@ impl DnfResources {
     /// Resolves frame commands; pixel decoding is separate and can be prepared off-thread.
     pub fn prepare_preview(&self, outfit: &Outfit, action: &str) -> Result<PreparedAnimation> {
         let preview = self.wardrobe.prepare_preview(outfit, action)?;
+        self.check_preview_textures(preview)
+    }
+    /// Render available atlas layers for the wardrobe without replacing missing artwork.
+    pub fn prepare_available_preview(
+        &self,
+        outfit: &Outfit,
+        action: &str,
+    ) -> Result<PreparedAnimation> {
+        let preview = self.wardrobe.prepare_available_preview(outfit, action)?;
+        self.check_preview_textures(preview)
+    }
+    fn check_preview_textures(&self, preview: PreparedAnimation) -> Result<PreparedAnimation> {
         let mut checked = HashSet::new();
         for command in preview.frames.iter().flat_map(|f| &f.commands) {
             if checked.insert(&command.texture) && !self.assets.contains(&command.texture) {

@@ -1,6 +1,6 @@
 {
   "startup.label": "登录 Windows 时启动到托盘",
-  "startup.hint": "便携版、普通账户或非受保护安装目录在登录时可能需要确认 UAC。",
+  "startup.hint": "登录 Windows 后启动到托盘。选项保存在 general.json，并同步 Windows 启动任务。",
   "startup.error": "无法读取或更改启动任务。",
   "startup.retry": "重新读取启动状态",
   "nav.about": "关于 NoiA",
@@ -46,7 +46,7 @@
   "contact.wechat": "微信联系方式暂未配置，敬请期待。",
   "page.pending": "功能正在准备中，敬请期待。",
   "settings.language": "界面语言",
-  "settings.save_error": "无法保存语言设置，请重试。",
+  "settings.save_error": "设置操作失败：",
   "game.unknown": "DNF · 状态未知",
   "login.button": "登录",
   "login.tooltip": "登录 Noia",
@@ -58,10 +58,15 @@
   "nav.model_patch": "模型补丁",
   "model_patch.pending": "模型补丁功能尚未开放。当前可在试衣间预览装扮，补丁制作将在后续实现。",
   "settings.client.title": "DNF 经典版客户端",
-  "settings.client.hint": "选择本地客户端目录。试衣间统一使用此设置，路径保存在本机。",
+  "settings.client.hint": "客户端路径保存在 general.json，供试衣间及其他资源功能共同使用。",
   "settings.client.choose": "选择客户端目录",
   "settings.client.empty": "尚未配置客户端路径",
   "settings.client.clear": "清除路径",
   "settings.client.loading": "正在选择或保存…",
-  "settings.client.error": "客户端设置未更改："
+  "settings.client.error": "客户端设置未更改：",
+  "settings.general": "通用设置",
+  "settings.theme": "主题",
+  "settings.theme.dark": "黑暗",
+  "settings.theme.light": "明亮",
+  "settings.theme.system": "跟随系统"
 }

@@ -1,6 +1,6 @@
 {
   "startup.label": "Start in the system tray when I sign in to Windows",
-  "startup.hint": "Portable copies, standard accounts and unprotected install paths may require UAC approval at sign-in.",
+  "startup.hint": "Start in the system tray at Windows sign-in. Saved in general.json and synchronized with the Windows startup task.",
   "startup.error": "Could not read or change the startup task.",
   "startup.retry": "Read startup status again",
   "nav.about": "About NoiA",
@@ -46,7 +46,7 @@
   "contact.wechat": "WeChat contact details are not available yet.",
   "page.pending": "This feature is coming soon.",
   "settings.language": "Display language",
-  "settings.save_error": "Could not save the language preference. Please try again.",
+  "settings.save_error": "Settings operation failed:",
   "game.unknown": "DNF · Status unknown",
   "login.button": "Sign in",
   "login.tooltip": "Sign in to Noia",
@@ -58,10 +58,15 @@
   "nav.model_patch": "Model Patches",
   "model_patch.pending": "Model patches are not available yet. Preview outfits in the Dressing Room; patch creation will follow later.",
   "settings.client.title": "DNF Classic client",
-  "settings.client.hint": "Choose your local client folder. The Dressing Room uses this setting, saved on this computer.",
+  "settings.client.hint": "The client path is saved in general.json and shared by the wardrobe and other resource features.",
   "settings.client.choose": "Choose client folder",
   "settings.client.empty": "No client folder configured",
   "settings.client.clear": "Clear path",
   "settings.client.loading": "Choosing or saving…",
-  "settings.client.error": "Client settings unchanged:"
+  "settings.client.error": "Client settings unchanged:",
+  "settings.general": "General settings",
+  "settings.theme": "Theme",
+  "settings.theme.dark": "Dark",
+  "settings.theme.light": "Light",
+  "settings.theme.system": "System"
 }

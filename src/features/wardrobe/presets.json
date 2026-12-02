@@ -1,0 +1,3131 @@
+[
+  {
+    "name": "深渊骑士",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000087
+        },
+        "Chest": {
+          "Item": 1000060066
+        },
+        "Hair": {
+          "Item": 1000010126
+        },
+        "Face": {
+          "Item": 1000020070
+        },
+        "Coat": {
+          "Item": 1000030136
+        },
+        "Pants": {
+          "Item": 1000040135
+        },
+        "Waist": {
+          "Item": 1000070069
+        },
+        "Shoes": {
+          "Item": 1000050111
+        },
+        "Skin": {
+          "Item": 1000080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "神武深渊骑士",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000108
+        },
+        "Chest": {
+          "Item": 1000060083
+        },
+        "Hair": {
+          "Item": 1000010143
+        },
+        "Face": {
+          "Item": 1000020082
+        },
+        "Coat": {
+          "Item": 1000030154
+        },
+        "Pants": {
+          "Item": 1000040152
+        },
+        "Waist": {
+          "Item": 1000070087
+        },
+        "Shoes": {
+          "Item": 1000050129
+        },
+        "Skin": {
+          "Item": 1000080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "赤血斗志",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000080
+        },
+        "Hair": {
+          "Item": 1010010125
+        },
+        "Face": {
+          "Item": 1010020065
+        },
+        "Chest": {
+          "Item": 1010060066
+        },
+        "Coat": {
+          "Item": 1010030140
+        },
+        "Pants": {
+          "Item": 1010040139
+        },
+        "Shoes": {
+          "Item": 1010050118
+        },
+        "Waist": {
+          "Item": 1010070068
+        },
+        "Skin": {
+          "Item": 1010080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "神武赤血斗志",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000101
+        },
+        "Hair": {
+          "Item": 1010010142
+        },
+        "Face": {
+          "Item": 1010020079
+        },
+        "Chest": {
+          "Item": 1010060083
+        },
+        "Coat": {
+          "Item": 1010030158
+        },
+        "Pants": {
+          "Item": 1010040156
+        },
+        "Shoes": {
+          "Item": 1010050136
+        },
+        "Waist": {
+          "Item": 1010070086
+        },
+        "Skin": {
+          "Item": 1010080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "冥枭震日",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000086
+        },
+        "Hair": {
+          "Item": 1020010125
+        },
+        "Face": {
+          "Item": 1020020065
+        },
+        "Chest": {
+          "Item": 1020060069
+        },
+        "Coat": {
+          "Item": 1020030135
+        },
+        "Pants": {
+          "Item": 1020040134
+        },
+        "Waist": {
+          "Item": 1020070068
+        },
+        "Shoes": {
+          "Item": 1020050114
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "混沌末世天劫",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000250
+        },
+        "Hair": {
+          "Item": 1020010260
+        },
+        "Face": {
+          "Item": 1020020196
+        },
+        "Chest": {
+          "Item": 1020060211
+        },
+        "Coat": {
+          "Item": 1020030284
+        },
+        "Pants": {
+          "Item": 1020040278
+        },
+        "Waist": {
+          "Item": 1020070188
+        },
+        "Shoes": {
+          "Item": 1020050257
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "光明末世天劫",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000251
+        },
+        "Hair": {
+          "Item": 1020010261
+        },
+        "Face": {
+          "Item": 1020020197
+        },
+        "Chest": {
+          "Item": 1020060212
+        },
+        "Coat": {
+          "Item": 1020030285
+        },
+        "Pants": {
+          "Item": 1020040279
+        },
+        "Waist": {
+          "Item": 1020070189
+        },
+        "Shoes": {
+          "Item": 1020050258
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "魔界贤者",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000074
+        },
+        "Hair": {
+          "Item": 1030010085
+        },
+        "Face": {
+          "Item": 1030020047
+        },
+        "Chest": {
+          "Item": 1030060065
+        },
+        "Coat": {
+          "Item": 1030030091
+        },
+        "Pants": {
+          "Item": 1030040090
+        },
+        "Waist": {
+          "Item": 1030070066
+        },
+        "Shoes": {
+          "Item": 1030050086
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "神武魔界贤者",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000095
+        },
+        "Hair": {
+          "Item": 1030010102
+        },
+        "Face": {
+          "Item": 1030020058
+        },
+        "Chest": {
+          "Item": 1030060082
+        },
+        "Coat": {
+          "Item": 1030030109
+        },
+        "Pants": {
+          "Item": 1030040107
+        },
+        "Waist": {
+          "Item": 1030070082
+        },
+        "Shoes": {
+          "Item": 1030050104
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "天使甜心",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000128
+        },
+        "Hair": {
+          "Item": 1030010126
+        },
+        "Face": {
+          "Item": 1030020079
+        },
+        "Chest": {
+          "Item": 1030060105
+        },
+        "Coat": {
+          "Item": 1030030144
+        },
+        "Pants": {
+          "Item": 1030040142
+        },
+        "Waist": {
+          "Item": 1030070106
+        },
+        "Shoes": {
+          "Item": 1030050138
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "暗影玄天战狐",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000152
+        },
+        "Hair": {
+          "Item": 1040010133
+        },
+        "Face": {
+          "Item": 1040020122
+        },
+        "Chest": {
+          "Item": 1040060131
+        },
+        "Coat": {
+          "Item": 1040030154
+        },
+        "Pants": {
+          "Item": 1040040147
+        },
+        "Waist": {
+          "Item": 1040070118
+        },
+        "Shoes": {
+          "Item": 1040050146
+        },
+        "Skin": {
+          "Item": 1040080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "流光玄天战狐",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000153
+        },
+        "Hair": {
+          "Item": 1040010134
+        },
+        "Face": {
+          "Item": 1040020123
+        },
+        "Chest": {
+          "Item": 1040060132
+        },
+        "Coat": {
+          "Item": 1040030155
+        },
+        "Pants": {
+          "Item": 1040040148
+        },
+        "Waist": {
+          "Item": 1040070119
+        },
+        "Shoes": {
+          "Item": 1040050147
+        },
+        "Skin": {
+          "Item": 1040080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "混沌苍翼天使",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000117
+        },
+        "Hair": {
+          "Item": 1050010095
+        },
+        "Face": {
+          "Item": 1050020087
+        },
+        "Chest": {
+          "Item": 1050060102
+        },
+        "Coat": {
+          "Item": 1050030097
+        },
+        "Pants": {
+          "Item": 1050040094
+        },
+        "Waist": {
+          "Item": 1050070079
+        },
+        "Shoes": {
+          "Item": 1050050097
+        },
+        "Skin": {
+          "Item": 1050080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "光明苍翼天使",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000118
+        },
+        "Hair": {
+          "Item": 1050010096
+        },
+        "Face": {
+          "Item": 1050020088
+        },
+        "Chest": {
+          "Item": 1050060103
+        },
+        "Coat": {
+          "Item": 1050030098
+        },
+        "Pants": {
+          "Item": 1050040095
+        },
+        "Waist": {
+          "Item": 1050070080
+        },
+        "Shoes": {
+          "Item": 1050050098
+        },
+        "Skin": {
+          "Item": 1050080000
+        }
+      },
+      "weapon": null
+    },
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；非官方套装表。"
+  },
+  {
+    "name": "暗黑至尊魅影",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000175
+        },
+        "Hair": {
+          "Item": 1000010200
+        },
+        "Face": {
+          "Item": 1000020151
+        },
+        "Chest": {
+          "Item": 1000060138
+        },
+        "Coat": {
+          "Item": 1000030221
+        },
+        "Pants": {
+          "Item": 1000040219
+        },
+        "Waist": {
+          "Item": 1000070141
+        },
+        "Shoes": {
+          "Item": 1000050193
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金至尊魅影",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000176
+        },
+        "Hair": {
+          "Item": 1000010201
+        },
+        "Face": {
+          "Item": 1000020152
+        },
+        "Chest": {
+          "Item": 1000060139
+        },
+        "Coat": {
+          "Item": 1000030222
+        },
+        "Pants": {
+          "Item": 1000040220
+        },
+        "Waist": {
+          "Item": 1000070142
+        },
+        "Shoes": {
+          "Item": 1000050194
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗影御龙猎刃",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000222
+        },
+        "Hair": {
+          "Item": 1000010244
+        },
+        "Face": {
+          "Item": 1000020182
+        },
+        "Chest": {
+          "Item": 1000060189
+        },
+        "Coat": {
+          "Item": 1000030268
+        },
+        "Pants": {
+          "Item": 1000040263
+        },
+        "Waist": {
+          "Item": 1000070173
+        },
+        "Shoes": {
+          "Item": 1000050237
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "流光御龙猎刃",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000223
+        },
+        "Hair": {
+          "Item": 1000010245
+        },
+        "Face": {
+          "Item": 1000020183
+        },
+        "Chest": {
+          "Item": 1000060190
+        },
+        "Coat": {
+          "Item": 1000030269
+        },
+        "Pants": {
+          "Item": 1000040264
+        },
+        "Waist": {
+          "Item": 1000070174
+        },
+        "Shoes": {
+          "Item": 1000050238
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌鬼影噬魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000256
+        },
+        "Hair": {
+          "Item": 1000010266
+        },
+        "Face": {
+          "Item": 1000020203
+        },
+        "Chest": {
+          "Item": 1000060212
+        },
+        "Coat": {
+          "Item": 1000030292
+        },
+        "Pants": {
+          "Item": 1000040284
+        },
+        "Waist": {
+          "Item": 1000070194
+        },
+        "Shoes": {
+          "Item": 1000050261
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明鬼影噬魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000257
+        },
+        "Hair": {
+          "Item": 1000010267
+        },
+        "Face": {
+          "Item": 1000020204
+        },
+        "Chest": {
+          "Item": 1000060213
+        },
+        "Coat": {
+          "Item": 1000030293
+        },
+        "Pants": {
+          "Item": 1000040285
+        },
+        "Waist": {
+          "Item": 1000070195
+        },
+        "Shoes": {
+          "Item": 1000050262
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑御武霸者",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000166
+        },
+        "Hair": {
+          "Item": 1010010202
+        },
+        "Face": {
+          "Item": 1010020143
+        },
+        "Chest": {
+          "Item": 1010060141
+        },
+        "Coat": {
+          "Item": 1010030230
+        },
+        "Pants": {
+          "Item": 1010040226
+        },
+        "Waist": {
+          "Item": 1010070141
+        },
+        "Shoes": {
+          "Item": 1010050205
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金御武霸者",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000167
+        },
+        "Hair": {
+          "Item": 1010010203
+        },
+        "Face": {
+          "Item": 1010020144
+        },
+        "Chest": {
+          "Item": 1010060142
+        },
+        "Coat": {
+          "Item": 1010030231
+        },
+        "Pants": {
+          "Item": 1010040227
+        },
+        "Waist": {
+          "Item": 1010070142
+        },
+        "Shoes": {
+          "Item": 1010050206
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗影碎武裂魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000213
+        },
+        "Hair": {
+          "Item": 1010010243
+        },
+        "Face": {
+          "Item": 1010020177
+        },
+        "Chest": {
+          "Item": 1010060188
+        },
+        "Coat": {
+          "Item": 1010030274
+        },
+        "Pants": {
+          "Item": 1010040267
+        },
+        "Waist": {
+          "Item": 1010070170
+        },
+        "Shoes": {
+          "Item": 1010050249
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "流光碎武裂魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000214
+        },
+        "Hair": {
+          "Item": 1010010244
+        },
+        "Face": {
+          "Item": 1010020178
+        },
+        "Chest": {
+          "Item": 1010060189
+        },
+        "Coat": {
+          "Item": 1010030275
+        },
+        "Pants": {
+          "Item": 1010040268
+        },
+        "Waist": {
+          "Item": 1010070171
+        },
+        "Shoes": {
+          "Item": 1010050250
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌极武碎空",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000244
+        },
+        "Hair": {
+          "Item": 1010010265
+        },
+        "Face": {
+          "Item": 1010020198
+        },
+        "Chest": {
+          "Item": 1010060211
+        },
+        "Coat": {
+          "Item": 1010030295
+        },
+        "Pants": {
+          "Item": 1010040288
+        },
+        "Waist": {
+          "Item": 1010070191
+        },
+        "Shoes": {
+          "Item": 1010050270
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明极武碎空",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000245
+        },
+        "Hair": {
+          "Item": 1010010266
+        },
+        "Face": {
+          "Item": 1010020199
+        },
+        "Chest": {
+          "Item": 1010060212
+        },
+        "Coat": {
+          "Item": 1010030296
+        },
+        "Pants": {
+          "Item": 1010040289
+        },
+        "Waist": {
+          "Item": 1010070192
+        },
+        "Shoes": {
+          "Item": 1010050271
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑苍穹戾兽",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000171
+        },
+        "Hair": {
+          "Item": 1020010197
+        },
+        "Face": {
+          "Item": 1020020141
+        },
+        "Chest": {
+          "Item": 1020060139
+        },
+        "Coat": {
+          "Item": 1020030219
+        },
+        "Pants": {
+          "Item": 1020040216
+        },
+        "Waist": {
+          "Item": 1020070138
+        },
+        "Shoes": {
+          "Item": 1020050192
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金苍穹戾兽",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000172
+        },
+        "Hair": {
+          "Item": 1020010198
+        },
+        "Face": {
+          "Item": 1020020142
+        },
+        "Chest": {
+          "Item": 1020060140
+        },
+        "Coat": {
+          "Item": 1020030220
+        },
+        "Pants": {
+          "Item": 1020040217
+        },
+        "Waist": {
+          "Item": 1020070139
+        },
+        "Shoes": {
+          "Item": 1020050193
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金魔界郡主",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000163
+        },
+        "Hair": {
+          "Item": 1030010159
+        },
+        "Face": {
+          "Item": 1030020120
+        },
+        "Chest": {
+          "Item": 1030060137
+        },
+        "Coat": {
+          "Item": 1030030182
+        },
+        "Pants": {
+          "Item": 1030040179
+        },
+        "Waist": {
+          "Item": 1030070138
+        },
+        "Shoes": {
+          "Item": 1030050173
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗影花舞之灵",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000209
+        },
+        "Hair": {
+          "Item": 1030010199
+        },
+        "Face": {
+          "Item": 1030020149
+        },
+        "Chest": {
+          "Item": 1030060184
+        },
+        "Coat": {
+          "Item": 1030030225
+        },
+        "Pants": {
+          "Item": 1030040219
+        },
+        "Waist": {
+          "Item": 1030070167
+        },
+        "Shoes": {
+          "Item": 1030050215
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "流光花舞之灵",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000210
+        },
+        "Hair": {
+          "Item": 1030010200
+        },
+        "Face": {
+          "Item": 1030020150
+        },
+        "Chest": {
+          "Item": 1030060185
+        },
+        "Coat": {
+          "Item": 1030030226
+        },
+        "Pants": {
+          "Item": 1030040220
+        },
+        "Waist": {
+          "Item": 1030070168
+        },
+        "Shoes": {
+          "Item": 1030050216
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌幻域魔灵",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000240
+        },
+        "Hair": {
+          "Item": 1030010221
+        },
+        "Face": {
+          "Item": 1030020170
+        },
+        "Chest": {
+          "Item": 1030060207
+        },
+        "Coat": {
+          "Item": 1030030246
+        },
+        "Pants": {
+          "Item": 1030040240
+        },
+        "Waist": {
+          "Item": 1030070188
+        },
+        "Shoes": {
+          "Item": 1030050236
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明幻域魔灵",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000241
+        },
+        "Hair": {
+          "Item": 1030010222
+        },
+        "Face": {
+          "Item": 1030020171
+        },
+        "Chest": {
+          "Item": 1030060208
+        },
+        "Coat": {
+          "Item": 1030030247
+        },
+        "Pants": {
+          "Item": 1030040241
+        },
+        "Waist": {
+          "Item": 1030070189
+        },
+        "Shoes": {
+          "Item": 1030050237
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑圣魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000024
+        },
+        "Hair": {
+          "Item": 1040010026
+        },
+        "Face": {
+          "Item": 1040020019
+        },
+        "Chest": {
+          "Item": 1040060024
+        },
+        "Coat": {
+          "Item": 1040030026
+        },
+        "Pants": {
+          "Item": 1040040026
+        },
+        "Waist": {
+          "Item": 1040070024
+        },
+        "Shoes": {
+          "Item": 1040050026
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "神武暗黑圣魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000040
+        },
+        "Hair": {
+          "Item": 1040010035
+        },
+        "Face": {
+          "Item": 1040020023
+        },
+        "Chest": {
+          "Item": 1040060030
+        },
+        "Coat": {
+          "Item": 1040030037
+        },
+        "Pants": {
+          "Item": 1040040036
+        },
+        "Waist": {
+          "Item": 1040070034
+        },
+        "Shoes": {
+          "Item": 1040050037
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑末日裁决",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000105
+        },
+        "Hair": {
+          "Item": 1040010092
+        },
+        "Face": {
+          "Item": 1040020092
+        },
+        "Chest": {
+          "Item": 1040060084
+        },
+        "Coat": {
+          "Item": 1040030110
+        },
+        "Pants": {
+          "Item": 1040040106
+        },
+        "Waist": {
+          "Item": 1040070089
+        },
+        "Shoes": {
+          "Item": 1040050102
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金末日裁决",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000106
+        },
+        "Hair": {
+          "Item": 1040010093
+        },
+        "Face": {
+          "Item": 1040020093
+        },
+        "Chest": {
+          "Item": 1040060085
+        },
+        "Coat": {
+          "Item": 1040030111
+        },
+        "Pants": {
+          "Item": 1040040107
+        },
+        "Waist": {
+          "Item": 1040070090
+        },
+        "Shoes": {
+          "Item": 1040050103
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗影复仇女神",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000086
+        },
+        "Hair": {
+          "Item": 1050010073
+        },
+        "Face": {
+          "Item": 1050020066
+        },
+        "Chest": {
+          "Item": 1050060079
+        },
+        "Coat": {
+          "Item": 1050030076
+        },
+        "Pants": {
+          "Item": 1050040073
+        },
+        "Waist": {
+          "Item": 1050070058
+        },
+        "Shoes": {
+          "Item": 1050050076
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "流光复仇女神",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000087
+        },
+        "Hair": {
+          "Item": 1050010074
+        },
+        "Face": {
+          "Item": 1050020067
+        },
+        "Chest": {
+          "Item": 1050060080
+        },
+        "Coat": {
+          "Item": 1050030077
+        },
+        "Pants": {
+          "Item": 1050040074
+        },
+        "Waist": {
+          "Item": 1050070059
+        },
+        "Shoes": {
+          "Item": 1050050077
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光复战士 · A",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000236
+        },
+        "Hair": {
+          "Item": 1000010254
+        },
+        "Face": {
+          "Item": 1000020189
+        },
+        "Chest": {
+          "Item": 1000060200
+        },
+        "Coat": {
+          "Item": 1000030277
+        },
+        "Pants": {
+          "Item": 1000040272
+        },
+        "Waist": {
+          "Item": 1000070182
+        },
+        "Shoes": {
+          "Item": 1000050246
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 1）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "光复战士 · B",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000237
+        },
+        "Hair": {
+          "Item": 1000010255
+        },
+        "Face": {
+          "Item": 1000020190
+        },
+        "Chest": {
+          "Item": 1000060201
+        },
+        "Coat": {
+          "Item": 1000030278
+        },
+        "Pants": {
+          "Item": 1000040273
+        },
+        "Waist": {
+          "Item": 1000070183
+        },
+        "Shoes": {
+          "Item": 1000050247
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 2）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "光复战士 · C",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000238
+        },
+        "Hair": {
+          "Item": 1000010256
+        },
+        "Face": {
+          "Item": 1000020191
+        },
+        "Chest": {
+          "Item": 1000060202
+        },
+        "Coat": {
+          "Item": 1000030279
+        },
+        "Pants": {
+          "Item": 1000040274
+        },
+        "Waist": {
+          "Item": 1000070184
+        },
+        "Shoes": {
+          "Item": 1000050248
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 3）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "光复战士 · D",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000239
+        },
+        "Hair": {
+          "Item": 1000010257
+        },
+        "Face": {
+          "Item": 1000020192
+        },
+        "Chest": {
+          "Item": 1000060203
+        },
+        "Coat": {
+          "Item": 1000030280
+        },
+        "Pants": {
+          "Item": 1000040275
+        },
+        "Waist": {
+          "Item": 1000070185
+        },
+        "Shoes": {
+          "Item": 1000050249
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 4）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · A",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000227
+        },
+        "Hair": {
+          "Item": 1010010253
+        },
+        "Face": {
+          "Item": 1010020184
+        },
+        "Chest": {
+          "Item": 1010060199
+        },
+        "Coat": {
+          "Item": 1010030283
+        },
+        "Pants": {
+          "Item": 1010040276
+        },
+        "Waist": {
+          "Item": 1010070179
+        },
+        "Shoes": {
+          "Item": 1010050258
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 1）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · B",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000228
+        },
+        "Hair": {
+          "Item": 1010010254
+        },
+        "Face": {
+          "Item": 1010020185
+        },
+        "Chest": {
+          "Item": 1010060200
+        },
+        "Coat": {
+          "Item": 1010030284
+        },
+        "Pants": {
+          "Item": 1010040277
+        },
+        "Waist": {
+          "Item": 1010070180
+        },
+        "Shoes": {
+          "Item": 1010050259
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 2）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · C",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000229
+        },
+        "Hair": {
+          "Item": 1010010255
+        },
+        "Face": {
+          "Item": 1010020186
+        },
+        "Chest": {
+          "Item": 1010060201
+        },
+        "Coat": {
+          "Item": 1010030285
+        },
+        "Pants": {
+          "Item": 1010040278
+        },
+        "Waist": {
+          "Item": 1010070181
+        },
+        "Shoes": {
+          "Item": 1010050260
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 3）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · D",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000230
+        },
+        "Hair": {
+          "Item": 1010010256
+        },
+        "Face": {
+          "Item": 1010020187
+        },
+        "Chest": {
+          "Item": 1010060202
+        },
+        "Coat": {
+          "Item": 1010030286
+        },
+        "Pants": {
+          "Item": 1010040279
+        },
+        "Waist": {
+          "Item": 1010070182
+        },
+        "Shoes": {
+          "Item": 1010050261
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 4）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "沙漠孤鹰 · A",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000233
+        },
+        "Hair": {
+          "Item": 1020010248
+        },
+        "Face": {
+          "Item": 1020020182
+        },
+        "Chest": {
+          "Item": 1020060199
+        },
+        "Coat": {
+          "Item": 1020030272
+        },
+        "Pants": {
+          "Item": 1020040266
+        },
+        "Waist": {
+          "Item": 1020070176
+        },
+        "Shoes": {
+          "Item": 1020050245
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 1）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "沙漠孤鹰 · B",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000234
+        },
+        "Hair": {
+          "Item": 1020010249
+        },
+        "Face": {
+          "Item": 1020020183
+        },
+        "Chest": {
+          "Item": 1020060200
+        },
+        "Coat": {
+          "Item": 1020030273
+        },
+        "Pants": {
+          "Item": 1020040267
+        },
+        "Waist": {
+          "Item": 1020070177
+        },
+        "Shoes": {
+          "Item": 1020050246
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 2）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "沙漠孤鹰 · C",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000235
+        },
+        "Hair": {
+          "Item": 1020010250
+        },
+        "Face": {
+          "Item": 1020020184
+        },
+        "Chest": {
+          "Item": 1020060201
+        },
+        "Coat": {
+          "Item": 1020030274
+        },
+        "Pants": {
+          "Item": 1020040268
+        },
+        "Waist": {
+          "Item": 1020070178
+        },
+        "Shoes": {
+          "Item": 1020050247
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 3）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "沙漠孤鹰 · D",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000236
+        },
+        "Hair": {
+          "Item": 1020010251
+        },
+        "Face": {
+          "Item": 1020020185
+        },
+        "Chest": {
+          "Item": 1020060202
+        },
+        "Coat": {
+          "Item": 1020030275
+        },
+        "Pants": {
+          "Item": 1020040269
+        },
+        "Waist": {
+          "Item": 1020070179
+        },
+        "Shoes": {
+          "Item": 1020050248
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 4）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · A",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000223
+        },
+        "Hair": {
+          "Item": 1030010209
+        },
+        "Face": {
+          "Item": 1030020156
+        },
+        "Chest": {
+          "Item": 1030060195
+        },
+        "Coat": {
+          "Item": 1030030234
+        },
+        "Pants": {
+          "Item": 1030040228
+        },
+        "Waist": {
+          "Item": 1030070176
+        },
+        "Shoes": {
+          "Item": 1030050224
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 1）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · B",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000224
+        },
+        "Hair": {
+          "Item": 1030010210
+        },
+        "Face": {
+          "Item": 1030020157
+        },
+        "Chest": {
+          "Item": 1030060196
+        },
+        "Coat": {
+          "Item": 1030030235
+        },
+        "Pants": {
+          "Item": 1030040229
+        },
+        "Waist": {
+          "Item": 1030070177
+        },
+        "Shoes": {
+          "Item": 1030050225
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 2）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · C",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000225
+        },
+        "Hair": {
+          "Item": 1030010211
+        },
+        "Face": {
+          "Item": 1030020158
+        },
+        "Chest": {
+          "Item": 1030060197
+        },
+        "Coat": {
+          "Item": 1030030236
+        },
+        "Pants": {
+          "Item": 1030040230
+        },
+        "Waist": {
+          "Item": 1030070178
+        },
+        "Shoes": {
+          "Item": 1030050226
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 3）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "阿拉伯 · D",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000226
+        },
+        "Hair": {
+          "Item": 1030010212
+        },
+        "Face": {
+          "Item": 1030020159
+        },
+        "Chest": {
+          "Item": 1030060198
+        },
+        "Coat": {
+          "Item": 1030030237
+        },
+        "Pants": {
+          "Item": 1030040231
+        },
+        "Waist": {
+          "Item": 1030070179
+        },
+        "Shoes": {
+          "Item": 1030050227
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 4）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "天河之裔",
+    "category": "festival",
+    "source": "按客户端同主题及配色顺序整理；节日年份未确认，皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000125
+        },
+        "Hair": {
+          "Item": 1050010103
+        },
+        "Face": {
+          "Item": 1050020095
+        },
+        "Chest": {
+          "Item": 1050060110
+        },
+        "Coat": {
+          "Item": 1050030105
+        },
+        "Pants": {
+          "Item": 1050040102
+        },
+        "Waist": {
+          "Item": 1050070087
+        },
+        "Shoes": {
+          "Item": 1050050105
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端主题名称及各部位物品 ID 顺序整理（配色 1）；节日年份未确认，皮肤使用职业默认。"
+  },
+  {
+    "name": "商城 · 红色立领无袖T恤",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000162
+        },
+        "Hair": {
+          "Item": 1000010190
+        },
+        "Face": {
+          "Item": 1000020140
+        },
+        "Chest": {
+          "Item": 1000060128
+        },
+        "Coat": {
+          "Item": 1000030211
+        },
+        "Pants": {
+          "Item": 1000040209
+        },
+        "Waist": {
+          "Item": 1000070131
+        },
+        "Shoes": {
+          "Item": 1000050183
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1450 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400253, 32300261, 32500233, 32600253, 32100261, 32200261, 32700253, 32800255。"
+  },
+  {
+    "name": "商城 · 蓝色立领无袖T恤",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000163
+        },
+        "Hair": {
+          "Item": 1000010191
+        },
+        "Face": {
+          "Item": 1000020141
+        },
+        "Chest": {
+          "Item": 1000060129
+        },
+        "Coat": {
+          "Item": 1000030212
+        },
+        "Pants": {
+          "Item": 1000040210
+        },
+        "Waist": {
+          "Item": 1000070132
+        },
+        "Shoes": {
+          "Item": 1000050184
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1460 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400254, 32300262, 32500234, 32600254, 32100262, 32200262, 32700254, 32800256。"
+  },
+  {
+    "name": "商城 · 黑色立领无袖T恤",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000164
+        },
+        "Hair": {
+          "Item": 1000010192
+        },
+        "Face": {
+          "Item": 1000020142
+        },
+        "Chest": {
+          "Item": 1000060130
+        },
+        "Coat": {
+          "Item": 1000030213
+        },
+        "Pants": {
+          "Item": 1000040211
+        },
+        "Waist": {
+          "Item": 1000070133
+        },
+        "Shoes": {
+          "Item": 1000050185
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1470 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400255, 32300263, 32500235, 32600255, 32100263, 32200263, 32700255, 32800257。"
+  },
+  {
+    "name": "商城 · 绿色立领无袖T恤",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000165
+        },
+        "Hair": {
+          "Item": 1000010193
+        },
+        "Face": {
+          "Item": 1000020143
+        },
+        "Chest": {
+          "Item": 1000060131
+        },
+        "Coat": {
+          "Item": 1000030214
+        },
+        "Pants": {
+          "Item": 1000040212
+        },
+        "Waist": {
+          "Item": 1000070134
+        },
+        "Shoes": {
+          "Item": 1000050186
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1480 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400256, 32300264, 32500236, 32600256, 32100264, 32200264, 32700256, 32800258。"
+  },
+  {
+    "name": "商城 · 亮黄色文胸式短夹克",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000150
+        },
+        "Hair": {
+          "Item": 1010010187
+        },
+        "Face": {
+          "Item": 1010020128
+        },
+        "Chest": {
+          "Item": 1010060127
+        },
+        "Coat": {
+          "Item": 1010030215
+        },
+        "Pants": {
+          "Item": 1010040211
+        },
+        "Waist": {
+          "Item": 1010070127
+        },
+        "Shoes": {
+          "Item": 1010050190
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1490 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400257, 32300265, 32500237, 32600257, 32100265, 32200265, 32700257, 32800259。"
+  },
+  {
+    "name": "商城 · 天蓝色文胸式短夹克",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000151
+        },
+        "Hair": {
+          "Item": 1010010188
+        },
+        "Face": {
+          "Item": 1010020129
+        },
+        "Chest": {
+          "Item": 1010060128
+        },
+        "Coat": {
+          "Item": 1010030216
+        },
+        "Pants": {
+          "Item": 1010040212
+        },
+        "Waist": {
+          "Item": 1010070128
+        },
+        "Shoes": {
+          "Item": 1010050191
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1500 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400258, 32300266, 32500238, 32600258, 32100266, 32200266, 32700258, 32800260。"
+  },
+  {
+    "name": "商城 · 深蓝色文胸式短夹克",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000152
+        },
+        "Hair": {
+          "Item": 1010010189
+        },
+        "Face": {
+          "Item": 1010020130
+        },
+        "Chest": {
+          "Item": 1010060129
+        },
+        "Coat": {
+          "Item": 1010030217
+        },
+        "Pants": {
+          "Item": 1010040213
+        },
+        "Waist": {
+          "Item": 1010070129
+        },
+        "Shoes": {
+          "Item": 1010050192
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1510 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400259, 32300267, 32500239, 32600259, 32100267, 32200267, 32700259, 32800261。"
+  },
+  {
+    "name": "商城 · 红橙色文胸式短夹克",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000153
+        },
+        "Hair": {
+          "Item": 1010010190
+        },
+        "Face": {
+          "Item": 1010020131
+        },
+        "Chest": {
+          "Item": 1010060130
+        },
+        "Coat": {
+          "Item": 1010030218
+        },
+        "Pants": {
+          "Item": 1010040214
+        },
+        "Waist": {
+          "Item": 1010070130
+        },
+        "Shoes": {
+          "Item": 1010050193
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1520 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400260, 32300268, 32500240, 32600260, 32100268, 32200268, 32700260, 32800262。"
+  },
+  {
+    "name": "商城 · 深灰色太空服上衣",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000145
+        },
+        "Hair": {
+          "Item": 1020010173
+        },
+        "Face": {
+          "Item": 1020020103
+        },
+        "Chest": {
+          "Item": 1020060117
+        },
+        "Coat": {
+          "Item": 1020030193
+        },
+        "Pants": {
+          "Item": 1020040190
+        },
+        "Waist": {
+          "Item": 1020070115
+        },
+        "Shoes": {
+          "Item": 1020050167
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1610 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400269, 32300277, 32500249, 32600269, 32100277, 32200277, 32700269, 32800271。"
+  },
+  {
+    "name": "商城 · 黑色太空服上衣",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000146
+        },
+        "Hair": {
+          "Item": 1020010174
+        },
+        "Face": {
+          "Item": 1020020104
+        },
+        "Chest": {
+          "Item": 1020060118
+        },
+        "Coat": {
+          "Item": 1020030194
+        },
+        "Pants": {
+          "Item": 1020040191
+        },
+        "Waist": {
+          "Item": 1020070116
+        },
+        "Shoes": {
+          "Item": 1020050168
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1620 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400270, 32300278, 32500250, 32600270, 32100278, 32200278, 32700270, 32800272。"
+  },
+  {
+    "name": "商城 · 紫色太空服上衣",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000147
+        },
+        "Hair": {
+          "Item": 1020010175
+        },
+        "Face": {
+          "Item": 1020020105
+        },
+        "Chest": {
+          "Item": 1020060119
+        },
+        "Coat": {
+          "Item": 1020030195
+        },
+        "Pants": {
+          "Item": 1020040192
+        },
+        "Waist": {
+          "Item": 1020070117
+        },
+        "Shoes": {
+          "Item": 1020050169
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1630 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400271, 32300279, 32500251, 32600271, 32100279, 32200279, 32700271, 32800273。"
+  },
+  {
+    "name": "商城 · 蓝色太空服上衣",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000148
+        },
+        "Hair": {
+          "Item": 1020010176
+        },
+        "Face": {
+          "Item": 1020020106
+        },
+        "Chest": {
+          "Item": 1020060120
+        },
+        "Coat": {
+          "Item": 1020030196
+        },
+        "Pants": {
+          "Item": 1020040193
+        },
+        "Waist": {
+          "Item": 1020070118
+        },
+        "Shoes": {
+          "Item": 1020050170
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1640 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400272, 32300280, 32500252, 32600272, 32100280, 32200280, 32700272, 32800274。"
+  },
+  {
+    "name": "商城 · 白色魔术师燕尾服",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000181
+        },
+        "Hair": {
+          "Item": 1030010170
+        },
+        "Face": {
+          "Item": 1030020128
+        },
+        "Chest": {
+          "Item": 1030060148
+        },
+        "Coat": {
+          "Item": 1030030196
+        },
+        "Pants": {
+          "Item": 1030040190
+        },
+        "Waist": {
+          "Item": 1030070149
+        },
+        "Shoes": {
+          "Item": 1030050186
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1090 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400221, 32300225, 32500197, 32600221, 32100225, 32200225, 32700217, 32800219。"
+  },
+  {
+    "name": "商城 · 粉色魔术师燕尾服",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000182
+        },
+        "Hair": {
+          "Item": 1030010171
+        },
+        "Face": {
+          "Item": 1030020129
+        },
+        "Chest": {
+          "Item": 1030060149
+        },
+        "Coat": {
+          "Item": 1030030197
+        },
+        "Pants": {
+          "Item": 1030040191
+        },
+        "Waist": {
+          "Item": 1030070150
+        },
+        "Shoes": {
+          "Item": 1030050187
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1100 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400222, 32300226, 32500198, 32600222, 32100226, 32200226, 32700218, 32800220。"
+  },
+  {
+    "name": "商城 · 金色魔术师燕尾服",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000183
+        },
+        "Hair": {
+          "Item": 1030010172
+        },
+        "Face": {
+          "Item": 1030020130
+        },
+        "Chest": {
+          "Item": 1030060150
+        },
+        "Coat": {
+          "Item": 1030030198
+        },
+        "Pants": {
+          "Item": 1030040192
+        },
+        "Waist": {
+          "Item": 1030070151
+        },
+        "Shoes": {
+          "Item": 1030050188
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1110 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400223, 32300227, 32500199, 32600223, 32100227, 32200227, 32700219, 32800221。"
+  },
+  {
+    "name": "商城 · 黑色魔术师燕尾服",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000184
+        },
+        "Hair": {
+          "Item": 1030010173
+        },
+        "Face": {
+          "Item": 1030020131
+        },
+        "Chest": {
+          "Item": 1030060151
+        },
+        "Coat": {
+          "Item": 1030030199
+        },
+        "Pants": {
+          "Item": 1030040193
+        },
+        "Waist": {
+          "Item": 1030070152
+        },
+        "Shoes": {
+          "Item": 1030050189
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1120 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400224, 32300228, 32500200, 32600224, 32100228, 32200228, 32700220, 32800222。"
+  },
+  {
+    "name": "商城 · 蓝色神圣守护胸甲",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000055
+        },
+        "Hair": {
+          "Item": 1040010048
+        },
+        "Face": {
+          "Item": 1040020034
+        },
+        "Chest": {
+          "Item": 1040060043
+        },
+        "Coat": {
+          "Item": 1040030057
+        },
+        "Pants": {
+          "Item": 1040040055
+        },
+        "Waist": {
+          "Item": 1040070048
+        },
+        "Shoes": {
+          "Item": 1040050053
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1770 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400285, 32300293, 32500265, 32600285, 32100293, 32200293, 32700285, 32800287。"
+  },
+  {
+    "name": "商城 · 金色神圣守护胸甲",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000056
+        },
+        "Hair": {
+          "Item": 1040010049
+        },
+        "Face": {
+          "Item": 1040020035
+        },
+        "Chest": {
+          "Item": 1040060044
+        },
+        "Coat": {
+          "Item": 1040030058
+        },
+        "Pants": {
+          "Item": 1040040056
+        },
+        "Waist": {
+          "Item": 1040070049
+        },
+        "Shoes": {
+          "Item": 1040050054
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1780 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400286, 32300294, 32500266, 32600286, 32100294, 32200294, 32700286, 32800288。"
+  },
+  {
+    "name": "商城 · 墨绿色神圣守护胸甲",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000057
+        },
+        "Hair": {
+          "Item": 1040010050
+        },
+        "Face": {
+          "Item": 1040020036
+        },
+        "Chest": {
+          "Item": 1040060045
+        },
+        "Coat": {
+          "Item": 1040030059
+        },
+        "Pants": {
+          "Item": 1040040057
+        },
+        "Waist": {
+          "Item": 1040070050
+        },
+        "Shoes": {
+          "Item": 1040050055
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1790 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400287, 32300295, 32500267, 32600287, 32100295, 32200295, 32700287, 32800289。"
+  },
+  {
+    "name": "商城 · 银色神圣守护胸甲",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000058
+        },
+        "Hair": {
+          "Item": 1040010051
+        },
+        "Face": {
+          "Item": 1040020037
+        },
+        "Chest": {
+          "Item": 1040060046
+        },
+        "Coat": {
+          "Item": 1040030060
+        },
+        "Pants": {
+          "Item": 1040040058
+        },
+        "Waist": {
+          "Item": 1040070051
+        },
+        "Shoes": {
+          "Item": 1040050056
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1800 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400288, 32300296, 32500268, 32600288, 32100296, 32200296, 32700288, 32800290。"
+  },
+  {
+    "name": "暗黑魔界郡主",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000162
+        },
+        "Hair": {
+          "Item": 1030010158
+        },
+        "Face": {
+          "Item": 1030020119
+        },
+        "Chest": {
+          "Item": 1030060136
+        },
+        "Coat": {
+          "Item": 1030030181
+        },
+        "Pants": {
+          "Item": 1030040178
+        },
+        "Waist": {
+          "Item": 1030070137
+        },
+        "Shoes": {
+          "Item": 1030050172
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌圣灵审判",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000183
+        },
+        "Hair": {
+          "Item": 1040010155
+        },
+        "Face": {
+          "Item": 1040020143
+        },
+        "Chest": {
+          "Item": 1040060154
+        },
+        "Coat": {
+          "Item": 1040030175
+        },
+        "Pants": {
+          "Item": 1040040168
+        },
+        "Waist": {
+          "Item": 1040070139
+        },
+        "Shoes": {
+          "Item": 1040050167
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明圣灵审判",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000184
+        },
+        "Hair": {
+          "Item": 1040010156
+        },
+        "Face": {
+          "Item": 1040020144
+        },
+        "Chest": {
+          "Item": 1040060155
+        },
+        "Coat": {
+          "Item": 1040030176
+        },
+        "Pants": {
+          "Item": 1040040169
+        },
+        "Waist": {
+          "Item": 1040070140
+        },
+        "Shoes": {
+          "Item": 1040050168
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗黑天界战魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000033
+        },
+        "Hair": {
+          "Item": 1050010032
+        },
+        "Face": {
+          "Item": 1050020031
+        },
+        "Chest": {
+          "Item": 1050060030
+        },
+        "Coat": {
+          "Item": 1050030032
+        },
+        "Pants": {
+          "Item": 1050040032
+        },
+        "Waist": {
+          "Item": 1050070031
+        },
+        "Shoes": {
+          "Item": 1050050032
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "黄金天界战魂",
+    "category": "rare",
+    "source": "客户端同系列物品名称整理；九部位完整覆盖，皮肤使用职业默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000034
+        },
+        "Hair": {
+          "Item": 1050010033
+        },
+        "Face": {
+          "Item": 1050020032
+        },
+        "Chest": {
+          "Item": 1050060031
+        },
+        "Coat": {
+          "Item": 1050030033
+        },
+        "Pants": {
+          "Item": 1050040033
+        },
+        "Waist": {
+          "Item": 1050070032
+        },
+        "Shoes": {
+          "Item": 1050050033
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "商城 · 蓝色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000017
+        },
+        "Hair": {
+          "Item": 1050010018
+        },
+        "Face": {
+          "Item": 1050020016
+        },
+        "Chest": {
+          "Item": 1050060016
+        },
+        "Coat": {
+          "Item": 1050030018
+        },
+        "Pants": {
+          "Item": 1050040018
+        },
+        "Waist": {
+          "Item": 1050070017
+        },
+        "Shoes": {
+          "Item": 1050050018
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1810 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400289, 32300297, 32500269, 32600289, 32100297, 32200297, 32700289, 32800291。"
+  },
+  {
+    "name": "商城 · 金色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000018
+        },
+        "Hair": {
+          "Item": 1050010019
+        },
+        "Face": {
+          "Item": 1050020017
+        },
+        "Chest": {
+          "Item": 1050060017
+        },
+        "Coat": {
+          "Item": 1050030019
+        },
+        "Pants": {
+          "Item": 1050040019
+        },
+        "Waist": {
+          "Item": 1050070018
+        },
+        "Shoes": {
+          "Item": 1050050019
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1820 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400290, 32300298, 32500270, 32600290, 32100298, 32200298, 32700290, 32800292。"
+  },
+  {
+    "name": "商城 · 粉色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000019
+        },
+        "Hair": {
+          "Item": 1050010020
+        },
+        "Face": {
+          "Item": 1050020018
+        },
+        "Chest": {
+          "Item": 1050060018
+        },
+        "Coat": {
+          "Item": 1050030020
+        },
+        "Pants": {
+          "Item": 1050040020
+        },
+        "Waist": {
+          "Item": 1050070019
+        },
+        "Shoes": {
+          "Item": 1050050020
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1830 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400291, 32300299, 32500271, 32600291, 32100299, 32200299, 32700291, 32800293。"
+  },
+  {
+    "name": "商城 · 黑色塑身复古背心",
+    "category": "shop",
+    "source": "按客户端商城同职业、同排序商品整理的搭配，非官方预设；皮肤为默认。",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000020
+        },
+        "Hair": {
+          "Item": 1050010021
+        },
+        "Face": {
+          "Item": 1050020019
+        },
+        "Chest": {
+          "Item": 1050060019
+        },
+        "Coat": {
+          "Item": 1050030021
+        },
+        "Pants": {
+          "Item": 1050040021
+        },
+        "Waist": {
+          "Item": 1050070020
+        },
+        "Shoes": {
+          "Item": 1050050021
+        },
+        "Skin": "Default"
+      },
+      "weapon": null
+    },
+    "evidence": "客户端商城 goods_avatar 同职业同 sort=1840 商品整理；非显式套装记录。记录键 (-1062373865,36)，IPG: 32400292, 32300300, 32500272, 32600292, 32100300, 32200300, 32700292, 32800294。"
+  }
+]

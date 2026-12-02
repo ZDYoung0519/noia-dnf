@@ -4,6 +4,67 @@ use noia_dnf_resources::{
 use std::{path::PathBuf, sync::Arc};
 
 #[test]
+#[ignore = "requires DNFC_CLIENT; verifies available-layer previews for the nine incomplete outfits"]
+fn available_layers_preserve_parts_and_actions() -> Result<(), Box<dyn std::error::Error>> {
+    let r = DnfResources::open(PathBuf::from(
+        std::env::var_os("DNFC_CLIENT").ok_or("DNFC_CLIENT")?,
+    ))?;
+    #[derive(serde::Deserialize)]
+    struct Preset {
+        name: String,
+        outfit: Outfit,
+    }
+    let presets: Vec<Preset> = serde_json::from_str(include_str!(
+        "../../../tools/wardrobe-diagnostics/presets.json"
+    ))?;
+    assert_eq!(presets.len(), 9);
+    for preset in presets {
+        assert!(r.prepare_preview(&preset.outfit, "rest").is_err());
+        for action in ["rest", "stay", "attack", "damage"] {
+            let mut preview = r.prepare_available_preview(&preset.outfit, action)?;
+            assert!(
+                preview
+                    .diagnostics
+                    .iter()
+                    .any(|d| d.starts_with("Preview omitted unavailable atlas"))
+            );
+            for selection in preset.outfit.slots.values() {
+                if let SlotSelection::Item(id) = selection {
+                    let references = r
+                        .wardrobe()
+                        .appearance_references(preset.outfit.character, *id)?;
+                    for layer in references
+                        .iter()
+                        .filter(|l| r.archive().contains_atlas(&l.atlas))
+                    {
+                        assert!(
+                            preview.layers.iter().any(|p| p.atlas == layer.atlas),
+                            "{} {}",
+                            preset.name,
+                            layer.atlas
+                        );
+                    }
+                }
+            }
+            if matches!(action, "rest" | "stay") {
+                preview.frames.truncate(1);
+                let rendered = r.render_animation(&preview)?;
+                assert!(
+                    rendered.frames[0]
+                        .rgba
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .any(|p| p[3] > 0)
+                );
+            }
+        }
+        eprintln!("available layers verified: {}", preset.name);
+    }
+    Ok(())
+}
+
+#[test]
 #[ignore = "requires DNFC_CLIENT; reads but never modifies the installed client"]
 fn facade_preview_texture_cache_and_slot_semantics() -> Result<(), Box<dyn std::error::Error>> {
     let root = PathBuf::from(std::env::var_os("DNFC_CLIENT").ok_or("DNFC_CLIENT required")?);
@@ -49,6 +110,62 @@ fn facade_preview_texture_cache_and_slot_semantics() -> Result<(), Box<dyn std::
     assert_eq!((first.width, first.height), (256, 256));
     let icon = r.decode_icon(ItemId(1010030002))?.ok_or("icon missing")?;
     assert_eq!((icon.width, icon.height), (28, 28));
+    for character in r
+        .characters()
+        .iter()
+        .filter(|c| c.id != CharacterId::AtGunner)
+    {
+        for slot in [
+            AvatarSlot::Hair,
+            AvatarSlot::Coat,
+            AvatarSlot::Pants,
+            AvatarSlot::Shoes,
+            AvatarSlot::Skin,
+        ] {
+            let id = character.base_items[&slot];
+            let reference = r
+                .icon_reference(id)?
+                .ok_or("starter icon reference missing")?;
+            assert_eq!(
+                reference.source_item,
+                if character.id == CharacterId::Gunner {
+                    id
+                } else {
+                    ItemId(id.0 + 1)
+                }
+            );
+            assert!(reference.address.ends_with("/0.png"));
+            let icon = r.decode_icon(id)?.ok_or("starter icon missing")?;
+            assert_eq!((icon.width, icon.height), (28, 28));
+            assert!(
+                icon.rgba
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .any(|pixel| pixel[3] != 0)
+            );
+        }
+    }
+    // A real basic-face record has no corresponding icon. Never substitute the
+    // adjacent gold-earring item, which uses a different face appearance.
+    assert!(r.icon_reference(ItemId(1040020000))?.is_none());
+    for (address, size) in [
+        ("ui/atlas/equipmentslot/ui_equipmentslot_05.png", (42, 42)),
+        (
+            "ui/atlas/scene/inventorypopupui/ui_inventory_equip_slot_02.png",
+            (52, 52),
+        ),
+    ] {
+        let icon = r.decode_texture(address)?;
+        assert_eq!((icon.width, icon.height), size);
+        assert!(
+            icon.rgba
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .any(|pixel| pixel[3] != 0)
+        );
+    }
     let report = r.validate_outfit(&outfit);
     assert!(report.supported_actions_pass);
     outfit.set(AvatarSlot::Hair, SlotSelection::Empty);
@@ -88,15 +205,45 @@ fn facade_preview_texture_cache_and_slot_semantics() -> Result<(), Box<dyn std::
         outfit: Outfit,
     }
     let presets: Vec<Preset> =
-        serde_json::from_str(include_str!("../../../src/wardrobe/presets.json"))?;
-    assert_eq!(presets.len(), 14);
+        serde_json::from_str(include_str!("../../../src/features/wardrobe/presets.json"))?;
+    assert_eq!(presets.len(), 85);
+    let mut failures = Vec::new();
     for preset in presets {
         eprintln!("rendering preset: {}", preset.name);
         assert_eq!(preset.outfit.slots.len(), 9, "{}", preset.name);
-        let preview = r.prepare_preview(&preset.outfit, "stay")?;
-        assert!(!preview.frames.is_empty(), "{}", preset.name);
-        let rendered = r.render_animation(&preview)?;
-        assert!(!rendered.frames.is_empty(), "{}", preset.name);
+        for (slot, selection) in &preset.outfit.slots {
+            if let SlotSelection::Item(id) = selection {
+                let item = r.item(*id).ok_or("preset item missing")?;
+                assert_eq!(item.slot, Some(*slot));
+                assert!(item.supported_characters.contains(&preset.outfit.character));
+            }
+        }
+        let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+            let mut preview = r.prepare_available_preview(&preset.outfit, "rest")?;
+            preview.frames.truncate(1);
+            assert!(!preview.frames.is_empty(), "{}", preset.name);
+            let rendered = r.render_animation(&preview)?;
+            assert_eq!(rendered.frames.len(), 1, "{}", preset.name);
+            assert!(
+                rendered.frames[0]
+                    .rgba
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .any(|p| p[3] != 0),
+                "{}",
+                preset.name
+            );
+            Ok(())
+        })();
+        if let Err(error) = result {
+            failures.push(format!("{}: {error}", preset.name));
+        }
     }
+    assert!(
+        failures.is_empty(),
+        "Invalid presets:\n{}",
+        failures.join("\n")
+    );
     Ok(())
 }

@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.1.5",
+      "items": [
+        { "zh-CN": "新增试衣间功能，可从「休闲暖暖」打开独立窗口，读取本地经典版客户端资源，预览不同职业的时装、武器和动作，并一键应用套装预设。", "en": "Added a wardrobe in a separate window under Fashion. Load resources from your local DNF Classic client to preview outfits, weapons, and animations across character classes, and apply outfit presets with one click." },
+        { "zh-CN": "取消程序启动时的自动 UAC 提权，直接以当前权限运行。", "en": "Removed automatic UAC elevation on startup. The app now runs with its current permissions." },
+        { "zh-CN": "优化代码结构，按应用、功能、通用界面、配置和系统平台划分模块。统一管理主题、语言、开机启动和客户端路径，各功能独立维护自己的配置。", "en": "Reorganized the code into application, feature, shared UI, configuration, and platform modules. Theme, language, startup, and client path preferences are managed centrally, while each feature maintains its own settings." }
+      ]
+    },
+    {
       "version": "0.1.4",
       "items": [
         { "zh-CN": "设置中新增「登录 Windows 时启动到托盘」，默认关闭。开启后，登录时 NoiA 会在系统托盘运行，手动双击应用图标可唤回主窗口。", "en": "A new setting lets NoiA start in the system tray when you sign in to Windows. It is off by default. Double-click the app icon to bring back the main window." },

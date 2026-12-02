@@ -717,6 +717,21 @@ impl Wardrobe {
             .expect("all six characters initialized")
     }
     pub fn appearance(&self, id: CharacterId, item: ItemId) -> Result<Vec<AppearanceLayer>> {
+        let layers = self.appearance_references(id, item)?;
+        for layer in &layers {
+            if !self.archive.contains_atlas(&layer.atlas) {
+                return Err(Error::missing(&layer.atlas));
+            }
+        }
+        Ok(layers)
+    }
+    /// Decode all declared draw layers, including references absent from the atlas index.
+    /// For diagnostics only: an emitted path does not imply that the asset exists.
+    pub fn appearance_references(
+        &self,
+        id: CharacterId,
+        item: ItemId,
+    ) -> Result<Vec<AppearanceLayer>> {
         let c = self.character(id);
         let e = self
             .item(item)
@@ -871,9 +886,6 @@ impl Wardrobe {
                 }
                 let atlas =
                     format!("{}{}{prefix}{name}.img", c.folder, l.spec.folder).to_lowercase();
-                if !self.archive.contains_atlas(&atlas) {
-                    return Err(Error::missing(atlas));
-                }
                 Ok(AppearanceLayer {
                     id: format!("{part}:{}", l.key),
                     item: Some(item),
@@ -889,6 +901,23 @@ impl Wardrobe {
             .collect()
     }
     pub fn prepare_preview(&self, outfit: &Outfit, action: &str) -> Result<PreparedAnimation> {
+        self.prepare_preview_impl(outfit, action, false)
+    }
+    /// Preview policy: retain readable layers when an atlas address is absent.
+    /// Missing layers remain in diagnostics; corrupt atlases/textures still fail normally.
+    pub fn prepare_available_preview(
+        &self,
+        outfit: &Outfit,
+        action: &str,
+    ) -> Result<PreparedAnimation> {
+        self.prepare_preview_impl(outfit, action, true)
+    }
+    fn prepare_preview_impl(
+        &self,
+        outfit: &Outfit,
+        action: &str,
+        allow_missing: bool,
+    ) -> Result<PreparedAnimation> {
         let c = self.character(outfit.character);
         if matches!(action, "attack" | "damage") {
             let mut segments = c
@@ -904,7 +933,7 @@ impl Wardrobe {
             segments.sort_by_key(|(number, _)| *number);
             let mut result: Option<PreparedAnimation> = None;
             for (_, segment) in segments {
-                let mut animation = self.prepare_preview(outfit, segment)?;
+                let mut animation = self.prepare_preview_impl(outfit, segment, allow_missing)?;
                 if let Some(result) = &mut result {
                     result.frames.append(&mut animation.frames);
                     result.source.push_str("; ");
@@ -951,7 +980,7 @@ impl Wardrobe {
                 if item.slot != Some(slot) || item.weapon {
                     return Err(Error::invalid("item does not match outfit slot"));
                 }
-                layers.extend(self.appearance(c.id, id)?);
+                layers.extend(self.appearance_references(c.id, id)?);
                 if slot == AvatarSlot::Skin {
                     has_skin = true;
                 }
@@ -974,7 +1003,18 @@ impl Wardrobe {
             if !self.item(id).is_some_and(|e| e.weapon) {
                 return Err(Error::invalid("weapon selection is not a weapon"));
             }
-            layers.extend(self.appearance(c.id, id)?);
+            layers.extend(self.appearance_references(c.id, id)?);
+        }
+        let mut missing = Vec::new();
+        if allow_missing {
+            layers.retain(|layer| {
+                if self.archive.contains_atlas(&layer.atlas) {
+                    true
+                } else {
+                    missing.push(format!("Preview omitted unavailable atlas {}", layer.atlas));
+                    false
+                }
+            });
         }
         layers.sort_by_key(|l| l.order);
         let mut atlases = HashMap::new();
@@ -992,6 +1032,7 @@ impl Wardrobe {
         }
         let mut frames = Vec::new();
         let mut diagnostics=vec!["Body uses preview base-layer policy (order 0); this is not a decoded body priority. Default outfit is a preview policy. ANI visual fields are decoded; sound, additional-tag and set-flag events are not executed.".into()];
+        diagnostics.extend(missing);
         for pose in poses {
             let mut commands = Vec::new();
             for layer in &layers {

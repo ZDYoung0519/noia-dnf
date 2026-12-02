@@ -13,7 +13,62 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     fs::create_dir_all(&output)?;
     let assets = UnityAssets::open(&aa)?;
     if let Some(address) = args.next() {
-        if address == "--slots" || address == "--base-icons" {
+        if let Some(path) = address.to_string_lossy().strip_prefix("--script=") {
+            let archive = ResourceArchive::open(&aa)?;
+            let record = archive.read_script(path)?;
+            fs::write(output.join("record.bin"), &record)?;
+            println!("{path}: {} bytes", record.len());
+            return Ok(());
+        }
+        if address == "--shop-records" {
+            let archive = ResourceArchive::open(&aa)?;
+            let mut keys: Vec<_> = archive
+                .script_keys()
+                .filter(|(_, len)| *len <= 80)
+                .collect();
+            keys.sort_unstable();
+            let mut matches = 0;
+            for (hash, len) in keys {
+                let Ok(bytes) = archive.read_key(hash, len) else {
+                    continue;
+                };
+                let names = [
+                    b"preset".as_slice(),
+                    b"[avatar".as_slice(),
+                    b"[main_tab]".as_slice(),
+                    b"arabian".as_slice(),
+                    b"avatarset".as_slice(),
+                    b"avatarpackage".as_slice(),
+                    b"cerashop".as_slice(),
+                    b"pkg_arabian".as_slice(),
+                    b"avatar set".as_slice(),
+                ];
+                let lower = bytes.to_ascii_lowercase();
+                let ids = [1000030277u32.to_le_bytes(), 1010030283u32.to_le_bytes()];
+                if names
+                    .iter()
+                    .any(|name| lower.windows(name.len()).any(|w| w == *name))
+                    || ids.iter().all(|id| bytes.windows(4).any(|w| w == id))
+                {
+                    fs::write(output.join(format!("{hash}_{len}.bin")), &bytes)?;
+                    println!("{hash}:{len} {} bytes", bytes.len());
+                    matches += 1;
+                }
+            }
+            println!("matched {matches} records");
+            return Ok(());
+        }
+        if address == "--items" {
+            let resources = noia_dnf_resources::DnfResources::open(&root)?;
+            fs::write(
+                output.join("items.json"),
+                serde_json::to_vec_pretty(resources.items())?,
+            )?;
+            let names = resources.archive().read_key(-1169043118, 31)?;
+            fs::write(output.join("names.txt"), names)?;
+            return Ok(());
+        }
+        if address == "--slots" || address == "--base-icons" || address == "--profession-icons" {
             let bases = address == "--base-icons";
             if bases {
                 let resources = noia_dnf_resources::DnfResources::open(&root)?;
@@ -64,7 +119,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut addresses: Vec<_> = assets
                 .addresses()
                 .filter(|s| {
-                    if bases {
+                    if address == "--profession-icons" {
+                        s.starts_with("ui/atlas/scene/charactercreateui/btn_classportrait_illust_")
+                    } else if bases {
                         s.starts_with("sprite/item/avatar/") && s.ends_with("/0.png")
                     } else {
                         s.starts_with("ui/atlas/equipmentslot/")
