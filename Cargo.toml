@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/noia-updater"]
+members = ["crates/noia-updater", "crates/noia-dnf-resources"]
 resolver = "3"
 
 [package]
@@ -8,6 +8,7 @@ version = "0.1.4"
 edition = "2024"
 
 [dependencies]
+noia-dnf-resources = { path = "crates/noia-dnf-resources" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tempfile = "3"

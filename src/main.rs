@@ -4,6 +4,8 @@ mod app_window;
 mod assets;
 #[cfg(windows)]
 mod autostart;
+mod client_settings;
+mod diagnostics;
 #[cfg(windows)]
 mod dps_overlay;
 #[cfg(windows)]
@@ -14,6 +16,7 @@ mod language;
 mod privileges;
 mod repeat;
 mod settings;
+mod wardrobe;
 rust_i18n::i18n!("locales", fallback = "zh-CN");
 mod navigation;
 #[cfg(windows)]
@@ -30,11 +33,16 @@ use gpui_kit::{
 };
 
 fn main() -> Result<()> {
-    let autostart = cfg!(windows) && std::env::args_os().skip(1).any(|arg| arg == "--autostart");
-    #[cfg(windows)]
-    if !privileges::ensure_high_integrity(autostart)? {
-        return Ok(());
+    diagnostics::install();
+    let result = run();
+    if let Err(error) = &result {
+        diagnostics::record(&format!("Application error: {error:#}"));
     }
+    result
+}
+
+fn run() -> Result<()> {
+    let autostart = cfg!(windows) && std::env::args_os().skip(1).any(|arg| arg == "--autostart");
     #[cfg(windows)]
     let Some(instance) = single_instance::SingleInstance::acquire(!autostart)? else {
         return Ok(());

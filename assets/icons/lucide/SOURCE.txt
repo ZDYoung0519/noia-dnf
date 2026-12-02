@@ -1,3 +1,9 @@
 Source: https://github.com/lucide-icons/lucide
 Commit: 57d236ffbbf228b9c318f4aa6fcef95b6336899a
 SVG files copied unchanged. QQ and WeChat use generic conversation symbols, not brand logos.
+
+shirt.svg and box.svg were copied unchanged from gpui-kit-assets 0.10.0
+(assets/icons/), which bundles Lucide icons.
+
+sword.svg, sparkles.svg, circle-dashed.svg and loader-circle.svg were copied
+unchanged from the same gpui-kit-assets 0.10.0 assets/icons directory.

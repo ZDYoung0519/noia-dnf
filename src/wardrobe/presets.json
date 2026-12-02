@@ -1,0 +1,506 @@
+[
+  {
+    "name": "深渊骑士",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000087
+        },
+        "Chest": {
+          "Item": 1000060066
+        },
+        "Hair": {
+          "Item": 1000010126
+        },
+        "Face": {
+          "Item": 1000020070
+        },
+        "Coat": {
+          "Item": 1000030136
+        },
+        "Pants": {
+          "Item": 1000040135
+        },
+        "Waist": {
+          "Item": 1000070069
+        },
+        "Shoes": {
+          "Item": 1000050111
+        },
+        "Skin": {
+          "Item": 1000080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "神武深渊骑士",
+    "outfit": {
+      "character": "Swordman",
+      "slots": {
+        "Hat": {
+          "Item": 1000000108
+        },
+        "Chest": {
+          "Item": 1000060083
+        },
+        "Hair": {
+          "Item": 1000010143
+        },
+        "Face": {
+          "Item": 1000020082
+        },
+        "Coat": {
+          "Item": 1000030154
+        },
+        "Pants": {
+          "Item": 1000040152
+        },
+        "Waist": {
+          "Item": 1000070087
+        },
+        "Shoes": {
+          "Item": 1000050129
+        },
+        "Skin": {
+          "Item": 1000080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "赤血斗志",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000080
+        },
+        "Hair": {
+          "Item": 1010010125
+        },
+        "Face": {
+          "Item": 1010020065
+        },
+        "Chest": {
+          "Item": 1010060066
+        },
+        "Coat": {
+          "Item": 1010030140
+        },
+        "Pants": {
+          "Item": 1010040139
+        },
+        "Shoes": {
+          "Item": 1010050118
+        },
+        "Waist": {
+          "Item": 1010070068
+        },
+        "Skin": {
+          "Item": 1010080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "神武赤血斗志",
+    "outfit": {
+      "character": "Fighter",
+      "slots": {
+        "Hat": {
+          "Item": 1010000101
+        },
+        "Hair": {
+          "Item": 1010010142
+        },
+        "Face": {
+          "Item": 1010020079
+        },
+        "Chest": {
+          "Item": 1010060083
+        },
+        "Coat": {
+          "Item": 1010030158
+        },
+        "Pants": {
+          "Item": 1010040156
+        },
+        "Shoes": {
+          "Item": 1010050136
+        },
+        "Waist": {
+          "Item": 1010070086
+        },
+        "Skin": {
+          "Item": 1010080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "冥枭震日",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000086
+        },
+        "Hair": {
+          "Item": 1020010125
+        },
+        "Face": {
+          "Item": 1020020065
+        },
+        "Chest": {
+          "Item": 1020060069
+        },
+        "Coat": {
+          "Item": 1020030135
+        },
+        "Pants": {
+          "Item": 1020040134
+        },
+        "Waist": {
+          "Item": 1020070068
+        },
+        "Shoes": {
+          "Item": 1020050114
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌末世天劫",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000250
+        },
+        "Hair": {
+          "Item": 1020010260
+        },
+        "Face": {
+          "Item": 1020020196
+        },
+        "Chest": {
+          "Item": 1020060211
+        },
+        "Coat": {
+          "Item": 1020030284
+        },
+        "Pants": {
+          "Item": 1020040278
+        },
+        "Waist": {
+          "Item": 1020070188
+        },
+        "Shoes": {
+          "Item": 1020050257
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明末世天劫",
+    "outfit": {
+      "character": "Gunner",
+      "slots": {
+        "Hat": {
+          "Item": 1020000251
+        },
+        "Hair": {
+          "Item": 1020010261
+        },
+        "Face": {
+          "Item": 1020020197
+        },
+        "Chest": {
+          "Item": 1020060212
+        },
+        "Coat": {
+          "Item": 1020030285
+        },
+        "Pants": {
+          "Item": 1020040279
+        },
+        "Waist": {
+          "Item": 1020070189
+        },
+        "Shoes": {
+          "Item": 1020050258
+        },
+        "Skin": {
+          "Item": 1020080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "魔界贤者",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000074
+        },
+        "Hair": {
+          "Item": 1030010085
+        },
+        "Face": {
+          "Item": 1030020047
+        },
+        "Chest": {
+          "Item": 1030060065
+        },
+        "Coat": {
+          "Item": 1030030091
+        },
+        "Pants": {
+          "Item": 1030040090
+        },
+        "Waist": {
+          "Item": 1030070066
+        },
+        "Shoes": {
+          "Item": 1030050086
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "神武魔界贤者",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000095
+        },
+        "Hair": {
+          "Item": 1030010102
+        },
+        "Face": {
+          "Item": 1030020058
+        },
+        "Chest": {
+          "Item": 1030060082
+        },
+        "Coat": {
+          "Item": 1030030109
+        },
+        "Pants": {
+          "Item": 1030040107
+        },
+        "Waist": {
+          "Item": 1030070082
+        },
+        "Shoes": {
+          "Item": 1030050104
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "天使甜心",
+    "outfit": {
+      "character": "Mage",
+      "slots": {
+        "Hat": {
+          "Item": 1030000128
+        },
+        "Hair": {
+          "Item": 1030010126
+        },
+        "Face": {
+          "Item": 1030020079
+        },
+        "Chest": {
+          "Item": 1030060105
+        },
+        "Coat": {
+          "Item": 1030030144
+        },
+        "Pants": {
+          "Item": 1030040142
+        },
+        "Waist": {
+          "Item": 1030070106
+        },
+        "Shoes": {
+          "Item": 1030050138
+        },
+        "Skin": {
+          "Item": 1030080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "暗影玄天战狐",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000152
+        },
+        "Hair": {
+          "Item": 1040010133
+        },
+        "Face": {
+          "Item": 1040020122
+        },
+        "Chest": {
+          "Item": 1040060131
+        },
+        "Coat": {
+          "Item": 1040030154
+        },
+        "Pants": {
+          "Item": 1040040147
+        },
+        "Waist": {
+          "Item": 1040070118
+        },
+        "Shoes": {
+          "Item": 1040050146
+        },
+        "Skin": {
+          "Item": 1040080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "流光玄天战狐",
+    "outfit": {
+      "character": "Priest",
+      "slots": {
+        "Hat": {
+          "Item": 1040000153
+        },
+        "Hair": {
+          "Item": 1040010134
+        },
+        "Face": {
+          "Item": 1040020123
+        },
+        "Chest": {
+          "Item": 1040060132
+        },
+        "Coat": {
+          "Item": 1040030155
+        },
+        "Pants": {
+          "Item": 1040040148
+        },
+        "Waist": {
+          "Item": 1040070119
+        },
+        "Shoes": {
+          "Item": 1040050147
+        },
+        "Skin": {
+          "Item": 1040080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "混沌苍翼天使",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000117
+        },
+        "Hair": {
+          "Item": 1050010095
+        },
+        "Face": {
+          "Item": 1050020087
+        },
+        "Chest": {
+          "Item": 1050060102
+        },
+        "Coat": {
+          "Item": 1050030097
+        },
+        "Pants": {
+          "Item": 1050040094
+        },
+        "Waist": {
+          "Item": 1050070079
+        },
+        "Shoes": {
+          "Item": 1050050097
+        },
+        "Skin": {
+          "Item": 1050080000
+        }
+      },
+      "weapon": null
+    }
+  },
+  {
+    "name": "光明苍翼天使",
+    "outfit": {
+      "character": "AtGunner",
+      "slots": {
+        "Hat": {
+          "Item": 1050000118
+        },
+        "Hair": {
+          "Item": 1050010096
+        },
+        "Face": {
+          "Item": 1050020088
+        },
+        "Chest": {
+          "Item": 1050060103
+        },
+        "Coat": {
+          "Item": 1050030098
+        },
+        "Pants": {
+          "Item": 1050040095
+        },
+        "Waist": {
+          "Item": 1050070080
+        },
+        "Shoes": {
+          "Item": 1050050098
+        },
+        "Skin": {
+          "Item": 1050080000
+        }
+      },
+      "weapon": null
+    }
+  }
+]

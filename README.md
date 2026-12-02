@@ -4,11 +4,15 @@ Noia DNF 是一款用 Rust 和 GPUI Kit 构建的 Windows x64 桌面工具。它
 
 ## 安装和使用
 
-从 [GitHub Releases](https://github.com/ZDYoung0519/noia-dnf/releases) 下载安装器，或解压便携版 ZIP 后运行 `noia-dnf.exe`。安装器支持自定义目录和桌面快捷方式。应用启动时会请求管理员权限，以便向同样以高权限运行的游戏发送按键。语言和连发设置保存在可执行文件旁的 `settings/`。
+从 [GitHub Releases](https://github.com/ZDYoung0519/noia-dnf/releases) 下载安装器，或解压便携版 ZIP 后运行 `noia-dnf.exe`。安装器支持自定义目录和桌面快捷方式。应用直接使用当前进程权限运行，不会自动请求 UAC 提权。语言和连发设置保存在可执行文件旁的 `settings/`。
 
 DPS 悬浮窗的开关和各显示器上的拖动位置保存在可执行文件旁的 `settings/.windows_state.json`，下次启动时自动恢复。
 
-在设置中打开 **登录 Windows 时启动到托盘** 后，当前 Windows 用户下次登录时即可从托盘打开 NoiA。开关默认关闭，状态来自 Windows 任务计划程序。管理员使用受保护的安装目录时，登录启动沿用已授权的高权限。便携版、普通账户和普通用户可修改的安装目录使用常规权限任务，启动时由 Windows 请求提权。原地升级保留该选项，卸载时清理指向该安装目录的任务。删除便携版前可先关闭开关。
+在 **设置 → DNF 经典版客户端** 选择客户端目录，路径保存在可执行文件旁的 `settings/client.json`。支持选择安装根目录、`DNFC_Data` 或 `StreamingAssets/aa`，试衣间统一读取这项设置。
+
+侧边栏 **休闲暖暖 → 试衣间** 提供六职业基础动画、九宫格换装、武器选择、搜索、逐帧查看和播放控制。内置 14 套按物品名称整理的预设，也可把当前穿搭保存到本地 `settings/wardrobe-presets.json`。资源直接通过 Rust 读取本地客户端，不依赖网页服务。**模型补丁** 当前仅提供入口，尚未实现资源写回。
+
+在设置中打开 **登录 Windows 时启动到托盘** 后，当前 Windows 用户下次登录时即可从托盘打开 NoiA。开关默认关闭，状态来自 Windows 任务计划程序。管理员使用受保护的安装目录时，登录启动沿用已授权的高权限。便携版、普通账户和普通用户可修改的安装目录使用常规权限任务，应用启动时不再自动提权。原地升级保留该选项，卸载时清理指向该安装目录的任务。删除便携版前可先关闭开关。
 
 侧边栏左下角的版本号会打开关于页，显示 Logo、当前版本和最近的更新日志。启动时会自动检查更新。检查期间显示转圈，发现新版后自动下载，圆环显示实际下载百分比。校验通过后，点击 **等待升级** 并确认即可重启安装。选择 **稍后** 可以继续使用当前版本。点击 **最新版本** 可再次检查，网络或校验失败时可点击 **重试更新**。
 
@@ -17,11 +21,14 @@ DPS 悬浮窗的开关和各显示器上的拖动位置保存在可执行文件�
 在 Windows x64 上安装 Rust 的 `stable-x86_64-pc-windows-msvc` 工具链、Visual Studio C++ Build Tools 和 Windows SDK。制作安装器还需要 NSIS 3。
 
 ```powershell
+$env:RUST_BACKTRACE = "1"
 cargo run --locked -p noia-dnf
 cargo test --workspace --locked --release
 ```
 
-主程序和 GPUI 界面在 `src/`。独立库 `crates/noia-updater/` 负责读取清单、比较语义版本、下载并校验安装器，以及启动升级。工作区不依赖其他 Noia 项目的源码。
+程序保持 Windows GUI 子系统，不弹出控制台窗口。Rust panic 会将位置和调用栈写入 EXE 同目录的 `crash.log`；该位置无法写入时使用 `%TEMP%/Noia-DNF/crash.log`。原生系统异常不一定触发 Rust panic 日志。
+
+主程序和 GPUI 界面在 `src/`。独立库 `crates/noia-updater/` 负责读取清单、比较语义版本、下载并校验安装器，以及启动升级。`crates/noia-dnf-resources/` 负责只读解析本地经典版客户端的物品、时装、武器、图集与基础动作，使用和导出示例见[资源库说明](crates/noia-dnf-resources/README.md)。工作区不依赖其他 Noia 项目的源码。
 
 ## 配置更新源
 

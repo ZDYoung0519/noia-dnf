@@ -4,7 +4,7 @@ mod tests;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     component::{
-        ActiveTheme as _, Icon, Sizable as _, StyledExt as _,
+        ActiveTheme as _, Disableable as _, Icon, Sizable as _, StyledExt as _,
         button::{Button, ButtonVariants as _},
         sidebar::*,
     },
@@ -21,6 +21,8 @@ pub enum Page {
     Events,
     Dungeons,
     Rankings,
+    Wardrobe,
+    ModelPatch,
     Qq,
     WeChat,
     Settings,
@@ -37,6 +39,8 @@ impl Page {
             Self::Events => "nav.events",
             Self::Dungeons => "nav.dungeons",
             Self::Rankings => "nav.rankings",
+            Self::Wardrobe => "nav.wardrobe",
+            Self::ModelPatch => "nav.model_patch",
             Self::Qq => "nav.qq",
             Self::WeChat => "nav.wechat",
             Self::Settings => "nav.settings",
@@ -53,6 +57,8 @@ impl Page {
             Self::Events => "icons/lucide/bell.svg",
             Self::Dungeons => "icons/lucide/scroll-text.svg",
             Self::Rankings => "icons/lucide/trophy.svg",
+            Self::Wardrobe => "icons/lucide/shirt.svg",
+            Self::ModelPatch => "icons/lucide/box.svg",
             Self::Qq => "icons/lucide/message-circle.svg",
             Self::WeChat => "icons/lucide/messages-square.svg",
             Self::Settings | Self::About => "icons/lucide/settings-2.svg",
@@ -65,6 +71,7 @@ impl Page {
             Self::Qq => "contact.qq",
             Self::WeChat => "contact.wechat",
             Self::Settings => "settings.language",
+            Self::ModelPatch => "model_patch.pending",
             _ => "page.pending",
         })
     }
@@ -73,7 +80,13 @@ impl Page {
 pub const IN_GAME: [Page; 4] = [Page::RapidFire, Page::Dps, Page::Character, Page::Events];
 pub const RECORDS: [Page; 2] = [Page::Dungeons, Page::Rankings];
 
+pub const FASHION: [Page; 2] = [Page::Wardrobe, Page::ModelPatch];
+
 pub struct AppView {
+    wardrobe: Entity<crate::wardrobe::WardrobeView>,
+    client_settings: crate::client_settings::ClientSettings,
+    client_error: Option<String>,
+    client_busy: bool,
     selected: Page,
     #[cfg(windows)]
     startup: Option<Result<bool, String>>,
@@ -116,7 +129,21 @@ impl AppView {
         }
         #[cfg(windows)]
         let about = cx.new(|_| crate::updater::About::new());
+        let wardrobe = cx.new(|cx| crate::wardrobe::WardrobeView::new(window, cx));
+        cx.subscribe(
+            &wardrobe,
+            |this, _, _: &crate::wardrobe::OpenSettings, cx| this.select_page(Page::Settings, cx),
+        )
+        .detach();
+        let (client_settings, client_error) = match crate::client_settings::ClientSettings::load() {
+            Ok(value) => (value, None),
+            Err(error) => (Default::default(), Some(error.to_string())),
+        };
         Self {
+            wardrobe,
+            client_settings,
+            client_error,
+            client_busy: false,
             selected: Page::Home,
             #[cfg(windows)]
             startup: None,
@@ -130,6 +157,187 @@ impl AppView {
             #[cfg(windows)]
             about,
         }
+    }
+
+    fn select_page(&mut self, page: Page, cx: &mut Context<Self>) {
+        if self.selected == Page::Wardrobe && page != Page::Wardrobe {
+            self.wardrobe.update(cx, |view, cx| view.deactivate(cx));
+        }
+        self.selected = page;
+        if page == Page::Wardrobe {
+            let settings = self.client_settings.clone();
+            self.wardrobe
+                .update(cx, |view, cx| view.activate(settings, cx));
+        }
+        #[cfg(windows)]
+        if page == Page::Settings {
+            self.configure_startup(None, cx);
+        }
+        cx.notify();
+    }
+
+    fn choose_client(&mut self, cx: &mut Context<Self>) {
+        if self.client_busy {
+            return;
+        }
+        self.client_busy = true;
+        cx.notify();
+        let picker = cx.prompt_for_paths(PathPromptOptions {
+            files: false,
+            directories: true,
+            multiple: false,
+            prompt: Some(text("settings.client.choose")),
+        });
+        cx.spawn(async move |view, cx| {
+            let chosen = match picker.await {
+                Ok(Ok(Some(paths))) => paths.into_iter().next().map(Ok),
+                Ok(Ok(None)) => None,
+                Ok(Err(error)) => Some(Err(error.to_string())),
+                Err(error) => Some(Err(error.to_string())),
+            };
+            let outcome = if let Some(path) = chosen {
+                Some(
+                    cx.background_executor()
+                        .spawn(async move {
+                            let path = path?;
+                            let path = crate::client_settings::validate_path(&path)
+                                .map_err(|e| e.to_string())?;
+                            let settings = crate::client_settings::ClientSettings {
+                                client_path: Some(path),
+                            };
+                            settings.save().map_err(|e| e.to_string())?;
+                            Ok::<_, String>(settings)
+                        })
+                        .await,
+                )
+            } else {
+                None
+            };
+            let _ = view.update(cx, |this, cx| {
+                this.client_busy = false;
+                if let Some(result) = outcome {
+                    match result {
+                        Ok(settings) => {
+                            this.client_settings = settings;
+                            this.client_error = None;
+                            if this.selected == Page::Wardrobe {
+                                let settings = this.client_settings.clone();
+                                this.wardrobe
+                                    .update(cx, |view, cx| view.activate(settings, cx));
+                            }
+                        }
+                        Err(error) => this.client_error = Some(error),
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn clear_client(&mut self, cx: &mut Context<Self>) {
+        if self.client_busy {
+            return;
+        }
+        let settings = crate::client_settings::ClientSettings::default();
+        match settings.save() {
+            Ok(()) => {
+                self.client_settings = settings;
+                self.client_error = None;
+            }
+            Err(error) => self.client_error = Some(error.to_string()),
+        }
+        cx.notify();
+    }
+
+    fn settings_page(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .id("app-settings-scroll")
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_h_0()
+            .overflow_y_scroll()
+            .p_8()
+            .gap_6()
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap_3()
+                    .child(
+                        div()
+                            .text_lg()
+                            .font_semibold()
+                            .child(text("settings.client.title")),
+                    )
+                    .child(
+                        div()
+                            .text_sm()
+                            .text_color(cx.theme().muted_foreground)
+                            .child(text("settings.client.hint")),
+                    )
+                    .child(
+                        div().text_sm().child(
+                            self.client_settings
+                                .client_path
+                                .as_ref()
+                                .map(|p| p.display().to_string())
+                                .unwrap_or_else(|| text("settings.client.empty").to_string()),
+                        ),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .gap_2()
+                            .child(
+                                Button::new("choose-client")
+                                    .label(if self.client_busy {
+                                        text("settings.client.loading")
+                                    } else {
+                                        text("settings.client.choose")
+                                    })
+                                    .disabled(self.client_busy)
+                                    .on_click(cx.listener(|this, _, _, cx| this.choose_client(cx))),
+                            )
+                            .child(
+                                Button::new("clear-client")
+                                    .label(text("settings.client.clear"))
+                                    .disabled(
+                                        self.client_busy
+                                            || self.client_settings.client_path.is_none(),
+                                    )
+                                    .on_click(cx.listener(|this, _, _, cx| this.clear_client(cx))),
+                            ),
+                    )
+                    .when_some(self.client_error.as_ref(), |v, error| {
+                        v.child(
+                            div()
+                                .text_sm()
+                                .child(format!("{} {error}", text("settings.client.error"))),
+                        )
+                    }),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap_3()
+                    .child(text("settings.language"))
+                    .child(language::picker()),
+            )
+            .map(|view| {
+                #[cfg(windows)]
+                let view = view.child(self.startup_control(cx)).child(
+                    Button::new("settings-check-updates")
+                        .small()
+                        .label(text("update.check"))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.updater.update(cx, |updater, cx| updater.check(cx))
+                        })),
+                );
+                view
+            })
     }
 
     #[cfg(windows)]
@@ -246,12 +454,7 @@ impl AppView {
                 transparent_black()
             })
             .on_click(cx.listener(move |this, _, _, cx| {
-                this.selected = page;
-                #[cfg(windows)]
-                if page == Page::Settings {
-                    this.configure_startup(None, cx);
-                }
-                cx.notify();
+                this.select_page(page, cx);
             }))
     }
 
@@ -272,6 +475,11 @@ impl AppView {
             .child(
                 SidebarGroup::new(text("nav.records")).child(
                     SidebarMenu::new().children(RECORDS.map(|page| self.menu_item(page, cx))),
+                ),
+            )
+            .child(
+                SidebarGroup::new(text("nav.fashion")).child(
+                    SidebarMenu::new().children(FASHION.map(|page| self.menu_item(page, cx))),
                 ),
             )
             .footer(
@@ -309,8 +517,7 @@ impl AppView {
                                     .label(concat!("v", env!("CARGO_PKG_VERSION")))
                                     .tooltip(text("nav.about"))
                                     .on_click(cx.listener(|this, _, _, cx| {
-                                        this.selected = Page::About;
-                                        cx.notify();
+                                        this.select_page(Page::About, cx);
                                     })),
                             )
                             .map(|row| {
@@ -384,6 +591,16 @@ impl Render for AppView {
                                 .child(page_header(page, cx))
                                 .child(self.about.clone());
                         }
+                        if page == Page::Wardrobe {
+                            return column
+                                .child(page_header(page, cx))
+                                .child(self.wardrobe.clone());
+                        }
+                        if page == Page::Settings {
+                            return column
+                                .child(page_header(page, cx))
+                                .child(self.settings_page(cx));
+                        }
                         if page == Page::RapidFire {
                             column.child(self.keyboard.clone())
                         } else {
@@ -409,21 +626,7 @@ impl Render for AppView {
                                             .text_sm()
                                             .text_color(cx.theme().muted_foreground)
                                             .child(page.description()),
-                                    )
-                                    .when(page == Page::Settings, |view| {
-                                        let view = view.child(language::picker());
-                                        #[cfg(windows)]
-                                        let view = view.child(self.startup_control(cx)).child(
-                                            Button::new("check-updates")
-                                                .small()
-                                                .label(text("update.check"))
-                                                .on_click(cx.listener(|this, _, _, cx| {
-                                                    this.updater
-                                                        .update(cx, |updater, cx| updater.check(cx))
-                                                })),
-                                        );
-                                        view
-                                    }),
+                                    ),
                             )
                         }
                     }),

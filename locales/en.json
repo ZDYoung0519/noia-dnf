@@ -52,5 +52,16 @@
   "login.tooltip": "Sign in to Noia",
   "login.pending": "Sign-in is coming soon.",
   "tray.show": "Show main window",
-  "tray.quit": "Quit Noia DNF"
+  "tray.quit": "Quit Noia DNF",
+  "nav.fashion": "Fashion & Leisure",
+  "nav.wardrobe": "Dressing Room",
+  "nav.model_patch": "Model Patches",
+  "model_patch.pending": "Model patches are not available yet. Preview outfits in the Dressing Room; patch creation will follow later.",
+  "settings.client.title": "DNF Classic client",
+  "settings.client.hint": "Choose your local client folder. The Dressing Room uses this setting, saved on this computer.",
+  "settings.client.choose": "Choose client folder",
+  "settings.client.empty": "No client folder configured",
+  "settings.client.clear": "Clear path",
+  "settings.client.loading": "Choosing or saving…",
+  "settings.client.error": "Client settings unchanged:"
 }

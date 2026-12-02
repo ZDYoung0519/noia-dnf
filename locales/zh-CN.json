@@ -52,5 +52,16 @@
   "login.tooltip": "登录 Noia",
   "login.pending": "登录功能即将开放",
   "tray.show": "显示主窗口",
-  "tray.quit": "退出 Noia DNF"
+  "tray.quit": "退出 Noia DNF",
+  "nav.fashion": "休闲暖暖",
+  "nav.wardrobe": "试衣间",
+  "nav.model_patch": "模型补丁",
+  "model_patch.pending": "模型补丁功能尚未开放。当前可在试衣间预览装扮，补丁制作将在后续实现。",
+  "settings.client.title": "DNF 经典版客户端",
+  "settings.client.hint": "选择本地客户端目录。试衣间统一使用此设置，路径保存在本机。",
+  "settings.client.choose": "选择客户端目录",
+  "settings.client.empty": "尚未配置客户端路径",
+  "settings.client.clear": "清除路径",
+  "settings.client.loading": "正在选择或保存…",
+  "settings.client.error": "客户端设置未更改："
 }

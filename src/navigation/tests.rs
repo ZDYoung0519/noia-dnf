@@ -8,6 +8,135 @@ use windows_sys::Win32::{
     UI::{Accessibility::NotifyWinEvent, WindowsAndMessaging::*},
 };
 
+#[test]
+#[ignore = "Requires DNFC_CLIENT and an interactive Windows desktop; uses an isolated hidden window"]
+fn wardrobe_navigation_loads_and_draws() {
+    const CHILD: &str = "NOIA_WARDROBE_TEST_CHILD";
+    if std::env::var_os(CHILD).is_none() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("wardrobe-test.exe");
+        std::fs::copy(std::env::current_exe().unwrap(), &exe).unwrap();
+        let client_path = std::path::PathBuf::from(
+            std::env::var_os("DNFC_CLIENT").expect("DNFC_CLIENT required"),
+        );
+        crate::settings::save(
+            &dir.path().join("settings/client.json"),
+            &crate::client_settings::ClientSettings {
+                client_path: Some(client_path),
+            },
+        )
+        .unwrap();
+        let output = Command::new(exe)
+            .env(CHILD, "1")
+            // Match the executable's Windows main-thread stack. The default
+            // 2 MiB Rust test thread masked the wardrobe's oversized render frame.
+            .env("RUST_MIN_STACK", "1048576")
+            .args([
+                "--ignored",
+                "--exact",
+                "navigation::tests::wardrobe_navigation_loads_and_draws",
+                "--nocapture",
+            ])
+            .output()
+            .unwrap();
+        let log = std::fs::read_to_string(dir.path().join("crash.log")).unwrap_or_default();
+        assert!(
+            output.status.success(),
+            "{}\n{}\n{log}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        return;
+    }
+    crate::diagnostics::install();
+    let passed = std::rc::Rc::new(std::cell::Cell::new(false));
+    let finished = passed.clone();
+    gpui_kit::application()
+        .with_assets(crate::assets::AppAssets)
+        .run(move |cx| {
+            gpui_kit::init(cx);
+            crate::language::init();
+            let (main, view) = gpui_kit::open_window(
+                WindowOptions {
+                    show: false,
+                    focus: false,
+                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(gpui_kit::Bounds::new(
+                        gpui_kit::point(gpui_kit::px(0.), gpui_kit::px(0.)),
+                        gpui_kit::size(gpui_kit::px(1440.), gpui_kit::px(860.)),
+                    ))),
+                    ..Default::default()
+                },
+                cx,
+                |window, cx| cx.new(|cx| AppView::new(window, cx)),
+            )
+            .unwrap();
+            view.update(cx, |this, cx| this.select_page(super::Page::Wardrobe, cx));
+            cx.spawn(async move |cx| {
+                let started = std::time::Instant::now();
+                let mut ready_frames = 0;
+                let mut testing_attack = false;
+                let mut attack_started = None;
+                let mut seen = [false; 10];
+                loop {
+                    cx.background_executor()
+                        .timer(Duration::from_millis(25))
+                        .await;
+                    cx.update(|cx| {
+                        let arena = main
+                            .update(cx, |_, window, cx| {
+                                window.refresh();
+                                window.draw(cx)
+                            })
+                            .unwrap();
+                        arena.clear(cx);
+                    });
+                    let result =
+                        cx.update(|cx| view.read(cx).wardrobe.read(cx).preview_test_result());
+                    match result {
+                        Some(Ok(count)) if count > 0 => ready_frames += 1,
+                        Some(Err(error)) => panic!("wardrobe load failed: {error}"),
+                        _ => {}
+                    }
+                    if ready_frames >= 10 && !testing_attack {
+                        cx.update(|cx| {
+                            let wardrobe = view.read(cx).wardrobe.clone();
+                            wardrobe.update(cx, |this, cx| this.test_gunner_attack(cx));
+                        });
+                        testing_attack = true;
+                    }
+                    let mut cycled = false;
+                    if testing_attack
+                        && let Some((frame, count)) =
+                            cx.update(|cx| view.read(cx).wardrobe.read(cx).test_animation_frame())
+                    {
+                        assert_eq!(count, 10);
+                        let start = attack_started.get_or_insert_with(std::time::Instant::now);
+                        cycled = frame == 0 && seen.iter().all(|&visited| visited);
+                        seen[frame] = true;
+                        assert!(
+                            start.elapsed() < Duration::from_secs(4),
+                            "gunner attack stalled; visited={seen:?}"
+                        );
+                    }
+                    if cycled {
+                        cx.update(|cx| {
+                            view.update(cx, |this, cx| this.select_page(super::Page::Settings, cx))
+                        });
+                        finished.set(true);
+                        cx.update(|cx| cx.quit());
+                        break;
+                    }
+                    assert!(
+                        started.elapsed() < Duration::from_secs(90),
+                        "wardrobe loading timed out"
+                    );
+                }
+            })
+            .detach();
+        });
+    assert!(passed.get());
+}
+
 fn native_handle(window: AnyWindowHandle, cx: &mut App) -> HWND {
     window
         .update(cx, |_, window, _| {
